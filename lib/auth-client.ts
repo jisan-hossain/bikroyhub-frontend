@@ -1,7 +1,7 @@
-import { createAuthClient } from "better-auth/react"
-export const authClient = createAuthClient({
-    /** The base URL of the server (optional if you're using the same domain) */
-    baseURL: "http://localhost:3000"
-})
+import { createAuthClient } from "better-auth/react";
 
-export const { signIn, signUp, useSession } = createAuthClient()
+// Auth routes live in this same Next.js app (/api/auth), so the client
+// defaults to the current origin and needs no extra environment variable.
+export const authClient = createAuthClient();
+
+export const { signIn, signUp, signOut, useSession } = authClient;

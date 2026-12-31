@@ -28,8 +28,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep real secrets out of git; examples are safe to commit)
 .env*
+!.env.example
 
 # vercel
 .vercel

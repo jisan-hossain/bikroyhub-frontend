@@ -1,0 +1,286 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Bot, RotateCcw, Send, Sparkles, User } from "lucide-react";
+import ListingCard from "@/components/listings/ListingCard";
+import { apiFetch } from "@/lib/api";
+import { inputClass, primaryButtonClass } from "@/lib/ui";
+import type { Listing } from "@/lib/types";
+
+export interface AssistantFaq {
+  id?: string;
+  question: string;
+  answer: string;
+}
+
+interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+  listings?: Listing[];
+  faqs?: AssistantFaq[];
+  notice?: string;
+  categories?: string[];
+}
+
+interface HistoryItem {
+  role: "user" | "assistant";
+  content: string;
+}
+
+interface FailedRequest {
+  content: string;
+  history: HistoryItem[];
+  message: string;
+}
+
+interface AssistantResponse {
+  reply: string;
+  listings?: Listing[];
+  faqs?: AssistantFaq[];
+  suggestedCategories?: string[];
+  source?: string;
+  notice?: string;
+  message?: string;
+}
+
+const suggestions = [
+  "Laptop under 70000 taka",
+  "Study desk for a small room",
+  "Books for programming under 2000",
+  "How do refunds work?",
+];
+
+const greeting: ChatMessage = {
+  role: "assistant",
+  content:
+    "Hi! I'm Bechedaw Assistant. Tell me what you're looking for, your budget and your location, and I'll search real active listings for you. You can also ask about buying, selling, delivery or refunds.",
+};
+
+export default function AssistantChat({
+  compact = false,
+  autoFocus = false,
+}: {
+  compact?: boolean;
+  autoFocus?: boolean;
+}) {
+  const [messages, setMessages] = useState<ChatMessage[]>([greeting]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [configured, setConfigured] = useState<boolean | null>(null);
+  const [failed, setFailed] = useState<FailedRequest | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ configured: boolean }>("/api/ai/status", { auth: false })
+      .then((data) => active && setConfigured(Boolean(data.configured)))
+      .catch(() => active && setConfigured(null));
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages, busy, failed]);
+
+  async function runRequest(content: string, history: HistoryItem[]) {
+    setBusy(true);
+    setFailed(null);
+    try {
+      const data = await apiFetch<AssistantResponse>("/api/ai/assistant", {
+        method: "POST",
+        body: { message: content, history },
+        auth: false,
+        timeout: 35000,
+      });
+      setMessages((current) => [
+        ...current,
+        {
+          role: "assistant",
+          content: data.reply || "Here is what I found.",
+          // Only real listings returned by the backend are ever rendered.
+          listings: data.listings || [],
+          faqs: data.faqs || [],
+          notice: data.notice,
+          categories: data.suggestedCategories || [],
+        },
+      ]);
+    } catch (error) {
+      setFailed({
+        content,
+        history,
+        message:
+          error instanceof Error
+            ? `Sorry, I could not complete that search: ${error.message}`
+            : "Sorry, something went wrong. Please try again.",
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function send(text?: string) {
+    const content = (text ?? input).trim();
+    if (!content || busy) return;
+    const history: HistoryItem[] = messages
+      .filter((message) => message.content)
+      .slice(-6)
+      .map((message) => ({ role: message.role, content: message.content }));
+    setInput("");
+    setMessages((current) => [...current, { role: "user", content }]);
+    runRequest(content, history);
+  }
+
+  function retry() {
+    if (!failed || busy) return;
+    runRequest(failed.content, failed.history);
+  }
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div
+        ref={listRef}
+        role="log"
+        aria-live="polite"
+        aria-label="Chat messages"
+        className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5"
+      >
+        {configured === false && (
+          <p className="rounded-lg bg-gold-50 px-3 py-2 text-xs text-gold-800">
+            Gemini AI is not configured on this server, so the assistant is using keyword search over the same real
+            listings.
+          </p>
+        )}
+
+        {messages.map((message, index) => (
+          <div key={index} className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}>
+            {message.role === "assistant" && (
+              <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                <Bot className="h-4 w-4" />
+              </span>
+            )}
+            <div className={`min-w-0 ${compact ? "max-w-[88%]" : "max-w-[85%]"} ${message.role === "user" ? "order-first" : ""}`}>
+              <div
+                className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-6 ${
+                  message.role === "user"
+                    ? "rounded-tr-sm bg-brand-600 text-white"
+                    : "rounded-tl-sm bg-muted text-foreground"
+                }`}
+              >
+                {message.content}
+              </div>
+              {message.notice && <p className="mt-1 text-xs text-gold-700">{message.notice}</p>}
+              {message.faqs && message.faqs.length > 0 && (
+                <div className="mt-2 space-y-2">
+                  {message.faqs.map((faq, faqIndex) => (
+                    <div
+                      key={faq.id || faqIndex}
+                      className="rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-sm"
+                    >
+                      <p className="font-semibold text-brand-900">{faq.question}</p>
+                      <p className="mt-1 leading-6 text-foreground">{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {message.categories && message.categories.length > 0 && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Suggested categories: {message.categories.join(", ")}
+                </p>
+              )}
+              {message.listings && message.listings.length > 0 && (
+                <div className={`mt-3 grid gap-4 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
+                  {message.listings.map((listing) => (
+                    <ListingCard key={listing._id} listing={listing} />
+                  ))}
+                </div>
+              )}
+            </div>
+            {message.role === "user" && (
+              <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
+                <User className="h-4 w-4" />
+              </span>
+            )}
+          </div>
+        ))}
+
+        {busy && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground" role="status">
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
+            Searching active listings...
+          </div>
+        )}
+
+        {failed && !busy && (
+          <div
+            role="alert"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800"
+          >
+            <span className="min-w-0 flex-1 break-words">{failed.message}</span>
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-800 transition hover:bg-red-100"
+            >
+              <RotateCcw className="h-3.5 w-3.5" /> Retry
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="border-t border-border bg-card p-3 sm:p-4">
+        {messages.length <= 1 && !failed && (
+          <div className="mb-3 flex flex-wrap gap-2">
+            {suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => send(suggestion)}
+                disabled={busy}
+                className="rounded-full border border-border bg-background px-3 py-1.5 text-left text-xs text-muted-foreground transition hover:border-brand-500 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Sparkles className="mr-1 inline h-3 w-3" /> {suggestion}
+              </button>
+            ))}
+          </div>
+        )}
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            send();
+          }}
+          className="flex gap-2"
+        >
+          <input
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder="e.g. Used bicycle under 15000 in Dhaka"
+            maxLength={1000}
+            className={`${inputClass} min-w-0 flex-1`}
+            aria-label="Message the assistant"
+            autoFocus={autoFocus}
+          />
+          <button type="submit" disabled={busy || !input.trim()} className={primaryButtonClass}>
+            <Send className="h-4 w-4" /> <span className="hidden sm:inline">Send</span>
+          </button>
+        </form>
+        {compact ? (
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            Only recommends available active listings. Always check the listing page before paying.
+          </p>
+        ) : (
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            The assistant only recommends from available active listings and Bechedaw&apos;s FAQ. Always check the
+            listing page before paying.{" "}
+            <Link href="/listings" className="font-semibold text-brand-600 hover:underline">
+              Browse all listings
+            </Link>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -13,6 +13,14 @@ const db = client.db("bikroyhub");
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
+const PRIVILEGED_USER_FIELDS = ["role", "sellerStatus", "isBanned"];
+
+function hasPrivilegedField(input: unknown) {
+  if (!input || typeof input !== "object") return false;
+  const record = input as Record<string, unknown>;
+  return PRIVILEGED_USER_FIELDS.some((field) => field in record);
+}
+
 export const auth = betterAuth({
   baseURL,
   trustedOrigins: [baseURL],
@@ -66,15 +74,32 @@ export const auth = betterAuth({
           };
         },
       },
+      update: {
+        // Privileged fields are changed only by admin/backend endpoints.
+        before: async (user) => {
+          if (hasPrivilegedField(user)) {
+            throw new APIError("FORBIDDEN", {
+              message: "Role, seller status and ban state cannot be changed here",
+            });
+          }
+        },
+      },
     },
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.path !== "/sign-up/email") return;
-      const password = String((ctx.body as Record<string, unknown> | undefined)?.password || "");
-      if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
-        throw new APIError("BAD_REQUEST", {
-          message: "Password must be at least 6 characters and include uppercase and lowercase letters",
+      if (ctx.path === "/sign-up/email") {
+        const password = String((ctx.body as Record<string, unknown> | undefined)?.password || "");
+        if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
+          throw new APIError("BAD_REQUEST", {
+            message: "Password must be at least 6 characters and include uppercase and lowercase letters",
+          });
+        }
+      }
+      // Block privilege escalation through the profile update endpoint.
+      if (ctx.path === "/update-user" && hasPrivilegedField(ctx.body)) {
+        throw new APIError("FORBIDDEN", {
+          message: "Role, seller status and ban state cannot be changed here",
         });
       }
     }),

@@ -29,3 +29,9 @@ export function statusLabel(value?: string) {
   if (!value) return "—";
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
+
+// Only allow same-site relative redirects (blocks //evil.com and /\evil.com).
+export function safeNextPath(value?: string | null) {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return "";
+  return value;
+}

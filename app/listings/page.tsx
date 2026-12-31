@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Filter, PackageSearch, RotateCcw, Search } from "lucide-react";
+import { Filter, PackageSearch, RotateCcw } from "lucide-react";
 import ListingCard from "@/components/listings/ListingCard";
 import { apiFetch } from "@/lib/api";
 import { CONDITION_OPTIONS, cardClass, inputClass, labelClass, pageContainerClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
@@ -75,11 +75,12 @@ export default function ListingsPage() {
     const timeout = setTimeout(async () => {
       setLoading(true);
       setError("");
-      const url = queryString ? `/?${queryString}` : "";
-      window.history.replaceState(null, "", `/listings${url}`);
+      const apiParams = new URLSearchParams(queryString);
+      apiParams.set("page", String(filters.page));
+      window.history.replaceState(null, "", queryString ? `/listings?${queryString}` : "/listings");
       try {
         const data = await apiFetch<{ listings: Listing[]; pagination: Pagination }>(
-          `/api/listings${queryString ? `?${queryString.replace(/page=\d+&?/, "")}&page=${filters.page}` : `?page=${filters.page}`}`,
+          `/api/listings?${apiParams.toString()}`,
           { auth: false },
         );
         setListings(data.listings || []);
@@ -107,7 +108,7 @@ export default function ListingsPage() {
   return (
     <div className={`${pageContainerClass} py-8`}>
       <div className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Marketplace</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Marketplace</p>
         <h1 className="mt-1 text-3xl font-bold">Browse Listings</h1>
         <p className="mt-1 text-sm text-muted-foreground">Search approved, active products from sellers across Bangladesh.</p>
       </div>
@@ -116,7 +117,7 @@ export default function ListingsPage() {
         <aside className={`${cardClass} h-fit ${showFilters ? "block" : "hidden lg:block"}`}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="flex items-center gap-2 font-semibold"><Filter className="h-4 w-4" /> Filters</h2>
-            <button type="button" onClick={reset} className="flex items-center gap-1 text-xs font-medium text-emerald-600 hover:underline">
+            <button type="button" onClick={reset} className="flex items-center gap-1 text-xs font-medium text-brand-600 hover:underline">
               <RotateCcw className="h-3 w-3" /> Reset
             </button>
           </div>
@@ -223,7 +224,7 @@ export default function ListingsPage() {
                         key={page}
                         type="button"
                         onClick={() => update({ page })}
-                        className={`h-9 w-9 rounded-lg text-sm font-semibold ${page === filters.page ? "bg-emerald-600 text-white" : "border border-border hover:bg-muted"}`}
+                        className={`h-9 w-9 rounded-lg text-sm font-semibold ${page === filters.page ? "bg-brand-600 text-white" : "border border-border hover:bg-muted"}`}
                       >
                         {page}
                       </button>

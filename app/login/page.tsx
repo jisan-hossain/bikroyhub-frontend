@@ -7,6 +7,7 @@ import { LogIn } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
 import { signIn } from "@/lib/auth-client";
 import { inputClass, labelClass, cardClass, primaryButtonClass, pageContainerClass } from "@/lib/ui";
+import { safeNextPath } from "@/lib/utils";
 import type { MarketUser } from "@/lib/types";
 
 export default function LoginPage() {
@@ -24,7 +25,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!loading && user) {
-      router.replace(next && next.startsWith("/") ? next : "/dashboard");
+      router.replace(safeNextPath(next) || "/dashboard");
     }
   }, [loading, user, next, router]);
 
@@ -41,7 +42,7 @@ export default function LoginPage() {
       await refresh();
       const role = (result.data?.user as unknown as MarketUser | undefined)?.role;
       const fallback = role === "admin" ? "/dashboard/admin" : role === "seller" ? "/dashboard/seller" : "/dashboard/user";
-      router.push(next && next.startsWith("/") ? next : fallback || "/dashboard");
+      router.push(safeNextPath(next) || fallback || "/dashboard");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed. Please try again.");
@@ -54,7 +55,7 @@ export default function LoginPage() {
     <div className={`${pageContainerClass} py-14`}>
       <div className={`${cardClass} mx-auto max-w-md`}>
         <div className="mb-6 text-center">
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
             <LogIn className="h-5 w-5" />
           </span>
           <h1 className="mt-3 text-2xl font-bold">Welcome back</h1>
@@ -76,7 +77,7 @@ export default function LoginPage() {
         </form>
         <p className="mt-5 text-center text-sm text-muted-foreground">
           New to Bechedaw?{" "}
-          <Link href="/register" className="font-semibold text-emerald-600 hover:underline">Create an account</Link>
+          <Link href="/register" className="font-semibold text-brand-600 hover:underline">Create an account</Link>
         </p>
       </div>
     </div>

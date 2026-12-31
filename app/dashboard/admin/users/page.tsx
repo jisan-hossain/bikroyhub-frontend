@@ -90,7 +90,7 @@ export default function AdminUsersPage() {
         <button type="submit" className={secondaryButtonClass}>Search</button>
       </form>
 
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4"><ErrorBlock message={error} onRetry={load} /></div>}
 
       {loading ? (
@@ -126,7 +126,7 @@ export default function AdminUsersPage() {
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">{formatDate(user.createdAt)}</td>
                     <td className="px-4 py-3">
-                      {user.isBanned ? <span className={`${badgeClass} bg-red-100 text-red-700`}>Banned</span> : <span className={`${badgeClass} bg-emerald-100 text-emerald-700`}>Active</span>}
+                      {user.isBanned ? <span className={`${badgeClass} bg-red-100 text-red-700`}>Banned</span> : <span className={`${badgeClass} bg-brand-100 text-brand-700`}>Active</span>}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
@@ -135,8 +135,8 @@ export default function AdminUsersPage() {
                             <UserX className="h-3.5 w-3.5" /> {user.isBanned ? "Unban" : "Ban"}
                           </button>
                         )}
-                        {user.role === "user" && (
-                          <button type="button" disabled={busyId === user.id} onClick={() => act(user, "promote")} className={`${secondaryButtonClass} px-2.5 py-1.5 text-xs text-emerald-700`}>
+                        {(user.role === "user" || (user.role === "seller" && user.sellerStatus !== "approved")) && (
+                          <button type="button" disabled={busyId === user.id} onClick={() => act(user, "promote")} className={`${secondaryButtonClass} px-2.5 py-1.5 text-xs text-brand-700`}>
                             <ShieldCheck className="h-3.5 w-3.5" /> Make Seller
                           </button>
                         )}

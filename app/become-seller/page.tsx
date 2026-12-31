@@ -20,8 +20,8 @@ interface Application {
 }
 
 const statusStyles: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-emerald-100 text-emerald-700",
+  pending: "bg-gold-100 text-gold-800",
+  approved: "bg-brand-100 text-brand-700",
   rejected: "bg-red-100 text-red-700",
 };
 
@@ -76,7 +76,7 @@ export default function BecomeSellerPage() {
     return (
       <div className={`${pageContainerClass} py-14`}>
         <div className={`${cardClass} mx-auto max-w-xl text-center`}>
-          <Store className="mx-auto h-10 w-10 text-emerald-600" />
+          <Store className="mx-auto h-10 w-10 text-brand-600" />
           <h1 className="mt-3 text-2xl font-bold">Become a Seller on Bechedaw.com</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Login or create an account to apply. Approved sellers can list products, manage sales and receive secure Stripe payments.
@@ -97,7 +97,7 @@ export default function BecomeSellerPage() {
     <div className={`${pageContainerClass} py-12`}>
       <div className="mx-auto max-w-3xl">
         <div className="mb-6">
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Sell with confidence</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Sell with confidence</p>
           <h1 className="mt-1 text-3xl font-bold">Become a Seller</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Submit your business details for admin review. Once approved, your account becomes an approved seller account.
@@ -106,7 +106,7 @@ export default function BecomeSellerPage() {
 
         {approved ? (
           <div className={`${cardClass} text-center`}>
-            <BadgeCheck className="mx-auto h-12 w-12 text-emerald-600" />
+            <BadgeCheck className="mx-auto h-12 w-12 text-brand-600" />
             <h2 className="mt-3 text-xl font-bold">You are an approved seller</h2>
             <p className="mt-1 text-sm text-muted-foreground">Create listings and manage sales from your seller dashboard.</p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -125,7 +125,7 @@ export default function BecomeSellerPage() {
               <div className={`${cardClass} mb-6`}>
                 <div className="mb-3 flex items-center justify-between">
                   <h2 className="font-semibold">Your Applications</h2>
-                  <button type="button" onClick={loadApplications} disabled={loadingApps} className="text-sm font-medium text-emerald-600 hover:underline">
+                  <button type="button" onClick={loadApplications} disabled={loadingApps} className="text-sm font-medium text-brand-600 hover:underline">
                     {loadingApps ? "Refreshing..." : "Refresh"}
                   </button>
                 </div>
@@ -155,18 +155,21 @@ export default function BecomeSellerPage() {
               </div>
             )}
 
-            {hasPending || user.sellerStatus === "pending" ? (
+            {hasPending ? (
               <div className={`${cardClass} text-center`}>
-                <Clock className="mx-auto h-10 w-10 text-amber-500" />
-                <h2 className="mt-3 text-xl font-bold">
-                  {hasPending ? "Application under review" : "Seller account pending"}
-                </h2>
+                <Clock className="mx-auto h-10 w-10 text-gold-700" />
+                <h2 className="mt-3 text-xl font-bold">Application under review</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  An admin will review your seller account. You can submit your business details below while you wait.
+                  An admin will review your seller application soon. You will be notified once a decision is made.
                 </p>
               </div>
             ) : (
               <div className={`${cardClass} mb-6`}>
+                {user.sellerStatus === "pending" && (
+                  <div className="mb-4 rounded-lg bg-gold-50 px-3 py-2 text-sm text-gold-800">
+                    Your seller account is pending approval. Submit your business details below to complete your application.
+                  </div>
+                )}
                 {user.sellerStatus === "rejected" && (
                   <div className="mb-4 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">
                     <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -174,7 +177,7 @@ export default function BecomeSellerPage() {
                   </div>
                 )}
                 {error && <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
-                {success && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{success}</div>}
+                {success && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{success}</div>}
                 <h2 className="text-lg font-semibold">Seller Application</h2>
                 <form onSubmit={onSubmit} className="mt-4 space-y-4">
                   <div>
@@ -198,7 +201,7 @@ export default function BecomeSellerPage() {
 
             {!hasPending && user.sellerStatus !== "pending" && user.sellerStatus !== "rejected" && (
               <p className="mt-4 text-center text-sm text-muted-foreground">
-                You can continue using your buyer account while your application is reviewed. <Link href="/dashboard/user" className="font-semibold text-emerald-600 hover:underline">Buyer Dashboard</Link>
+                You can continue using your buyer account while your application is reviewed. <Link href="/dashboard/user" className="font-semibold text-brand-600 hover:underline">Buyer Dashboard</Link>
               </p>
             )}
           </>

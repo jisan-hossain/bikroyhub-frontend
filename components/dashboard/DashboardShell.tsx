@@ -182,7 +182,7 @@ export default function DashboardShell({
             </nav>
           </div>
         </aside>
-        <main className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
@@ -191,7 +191,7 @@ export default function DashboardShell({
             {actions}
           </div>
           {children}
-        </main>
+        </div>
       </div>
     </div>
   );

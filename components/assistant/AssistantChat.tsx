@@ -57,6 +57,29 @@ const greeting: ChatMessage = {
     "Hi! I'm Bechedaw Assistant. Tell me what you're looking for, your budget and your location, and I'll search real active listings for you. You can also ask about buying, selling, delivery or refunds.",
 };
 
+const STORAGE_KEY = "bechedaw-assistant-history";
+
+// Restores the conversation when the chat drawer/page is reopened in the same tab.
+function loadSavedMessages(): ChatMessage[] | null {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    const safe = parsed
+      .filter(
+        (item) =>
+          item &&
+          (item.role === "user" || item.role === "assistant") &&
+          typeof item.content === "string",
+      )
+      .slice(-12);
+    return safe.length ? safe : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function AssistantChat({
   compact = false,
   autoFocus = false,
@@ -69,7 +92,23 @@ export default function AssistantChat({
   const [busy, setBusy] = useState(false);
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [failed, setFailed] = useState<FailedRequest | null>(null);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const saved = loadSavedMessages();
+    if (saved) setMessages(saved);
+    setHistoryLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!historyLoaded) return;
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-12)));
+    } catch {
+      // Storage can be unavailable in private mode; chat still works in memory.
+    }
+  }, [messages, historyLoaded]);
 
   useEffect(() => {
     let active = true;
@@ -172,7 +211,14 @@ export default function AssistantChat({
               >
                 {message.content}
               </div>
-              {message.notice && <p className="mt-1 text-xs text-gold-700">{message.notice}</p>}
+              {message.notice && (
+                <p
+                  role="status"
+                  className="mt-2 rounded-lg border border-gold-200 bg-gold-50 px-3 py-2 text-xs leading-5 text-gold-800"
+                >
+                  {message.notice}
+                </p>
+              )}
               {message.faqs && message.faqs.length > 0 && (
                 <div className="mt-2 space-y-2">
                   {message.faqs.map((faq, faqIndex) => (

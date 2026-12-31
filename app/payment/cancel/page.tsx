@@ -78,7 +78,7 @@ export default function PaymentCancelPage() {
       <div className={`${cardClass} mx-auto max-w-xl text-center`}>
         {(state === "loading" || state === "submitting") && (
           <>
-            <Loader2 className="mx-auto h-12 w-12 animate-spin text-emerald-600" />
+            <Loader2 className="mx-auto h-12 w-12 animate-spin text-brand-600" />
             <h1 className="mt-4 text-2xl font-bold">Updating your checkout...</h1>
             <p className="mt-2 text-sm text-muted-foreground">Checking whether the payment was completed.</p>
           </>
@@ -86,7 +86,7 @@ export default function PaymentCancelPage() {
 
         {state === "cancelled" && (
           <>
-            <XCircle className="mx-auto h-14 w-14 text-amber-500" />
+            <XCircle className="mx-auto h-14 w-14 text-gold-700" />
             <h1 className="mt-4 text-2xl font-bold">Checkout Cancelled</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               {message || "Your payment was not completed and no money was taken. The listing has been released so you can try again."}
@@ -114,7 +114,7 @@ export default function PaymentCancelPage() {
 
         {state === "paid" && (
           <>
-            <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" />
+            <CheckCircle2 className="mx-auto h-14 w-14 text-brand-600" />
             <h1 className="mt-4 text-2xl font-bold">Payment Already Completed</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               This order was already paid, so it was not cancelled. Your order is confirmed and can be viewed in your dashboard.

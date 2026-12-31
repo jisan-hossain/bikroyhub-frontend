@@ -59,7 +59,7 @@ export default function AdminReviewsPage() {
 
   return (
     <DashboardShell role="admin" title="Manage Reviews" description="Moderate buyer reviews across the marketplace.">
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4"><ErrorBlock message={error} onRetry={load} /></div>}
       {loading ? (
         <LoadingBlock />
@@ -78,14 +78,14 @@ export default function AdminReviewsPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-amber-500">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
+                    <span className="text-gold-700">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
                     <button type="button" disabled={busyId === review._id} onClick={() => remove(review)} className={`${secondaryButtonClass} px-2.5 py-1.5 text-xs text-red-600`}>
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{review.comment}</p>
-                <Link href={`/dashboard/user/orders/${review.orderId}`} className="mt-2 inline-block text-xs font-semibold text-emerald-600 hover:underline">
+                <Link href={`/dashboard/user/orders/${review.orderId}`} className="mt-2 inline-block text-xs font-semibold text-brand-600 hover:underline">
                   View related order
                 </Link>
               </div>

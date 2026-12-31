@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Product image unavailable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f0e8" />
+      <stop offset="1" stop-color="#e8eefc" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="120" cy="110" r="110" fill="#2549d8" opacity="0.07" />
+  <circle cx="700" cy="520" r="150" fill="#ffa61f" opacity="0.1" />
+  <g transform="translate(292 178)">
+    <rect width="216" height="216" rx="48" fill="#ffffff" stroke="#d7dfef" stroke-width="6" />
+    <path d="M108 56 L166 84 V132 C166 166 141 188 108 198 C75 188 50 166 50 132 V84 Z" fill="#eef4ff" stroke="#2549d8" stroke-width="8" stroke-linejoin="round" />
+    <path d="M84 126 L104 146 L136 108" fill="none" stroke="#2549d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="400" y="462" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1b2a6b">Image coming soon</text>
+  <text x="400" y="502" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" fill="#5e574b">Bechedaw.com marketplace</text>
+</svg>

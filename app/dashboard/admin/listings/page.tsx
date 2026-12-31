@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Check, Eye, Search, Star, Trash2, X } from "lucide-react";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PaginationBar } from "@/components/ui/DataStates";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import { badgeClass, cardClass, inputClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
 import { listingStatusStyles } from "@/lib/badges";
@@ -119,14 +120,14 @@ export default function AdminListingsPage() {
             key={item || "all"}
             type="button"
             onClick={() => { setStatus(item); setPage(1); }}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${status === item ? "bg-emerald-600 text-white" : "border border-border bg-card hover:bg-muted"}`}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${status === item ? "bg-brand-600 text-white" : "border border-border bg-card hover:bg-muted"}`}
           >
             {item ? statusLabel(item) : "All"}
           </button>
         ))}
       </div>
 
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4"><ErrorBlock message={error} onRetry={load} /></div>}
 
       {loading ? (
@@ -139,16 +140,18 @@ export default function AdminListingsPage() {
             {listings.map((listing) => (
               <div key={listing._id} className={`${cardClass} flex flex-col gap-4 lg:flex-row`}>
                 <div className="h-28 w-full shrink-0 overflow-hidden rounded-lg bg-muted lg:w-32">
-                  {listing.images?.[0] ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={listing.images[0]} alt={listing.title} className="h-full w-full object-cover" />
-                  ) : null}
+                  <SafeImage
+                    src={listing.images?.[0]}
+                    alt={listing.title}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/listings/${listing._id}`} className="font-semibold hover:text-emerald-600">{listing.title}</Link>
+                    <Link href={`/listings/${listing._id}`} className="font-semibold hover:text-brand-600">{listing.title}</Link>
                     <span className={`${badgeClass} ${listingStatusStyles[listing.status] || "bg-muted"}`}>{statusLabel(listing.status)}</span>
-                    {listing.isFeatured && <span className={`${badgeClass} bg-amber-100 text-amber-800`}>Featured</span>}
+                    {listing.isFeatured && <span className={`${badgeClass} bg-gold-100 text-gold-800`}>Featured</span>}
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{listing.description}</p>
                   <p className="mt-2 text-xs text-muted-foreground">
@@ -170,8 +173,8 @@ export default function AdminListingsPage() {
                     </button>
                   )}
                   {listing.status === "active" && (
-                    <button type="button" disabled={busyId === listing._id} onClick={() => toggleFeature(listing)} className={`${secondaryButtonClass} px-2.5 py-1.5 text-xs ${listing.isFeatured ? "text-amber-700" : ""}`}>
-                      <Star className={`h-3.5 w-3.5 ${listing.isFeatured ? "fill-amber-400 text-amber-500" : ""}`} /> {listing.isFeatured ? "Unfeature" : "Feature"}
+                    <button type="button" disabled={busyId === listing._id} onClick={() => toggleFeature(listing)} className={`${secondaryButtonClass} px-2.5 py-1.5 text-xs ${listing.isFeatured ? "text-gold-700" : ""}`}>
+                      <Star className={`h-3.5 w-3.5 ${listing.isFeatured ? "fill-gold-400 text-gold-500" : ""}`} /> {listing.isFeatured ? "Unfeature" : "Feature"}
                     </button>
                   )}
                   <button type="button" disabled={busyId === listing._id} onClick={() => remove(listing)} className={`${secondaryButtonClass} px-2.5 py-1.5 text-xs text-red-600`}>

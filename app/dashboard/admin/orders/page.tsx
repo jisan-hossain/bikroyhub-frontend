@@ -81,14 +81,14 @@ export default function AdminOrdersPage() {
             key={item || "all"}
             type="button"
             onClick={() => { setStatus(item); setPage(1); }}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${status === item ? "bg-emerald-600 text-white" : "border border-border bg-card hover:bg-muted"}`}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${status === item ? "bg-brand-600 text-white" : "border border-border bg-card hover:bg-muted"}`}
           >
             {item ? statusLabel(item) : "All"}
           </button>
         ))}
       </div>
 
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4"><ErrorBlock message={error} onRetry={load} /></div>}
 
       {loading ? (
@@ -114,7 +114,7 @@ export default function AdminOrdersPage() {
                 {orders.map((order) => (
                   <tr key={order._id} className="border-b border-border/60 last:border-0">
                     <td className="px-4 py-3">
-                      <Link href={`/dashboard/user/orders/${order._id}`} className="font-medium hover:text-emerald-600">
+                      <Link href={`/dashboard/user/orders/${order._id}`} className="font-medium hover:text-brand-600">
                         {order.listing?.title || "Listing"}
                       </Link>
                       <p className="text-xs text-muted-foreground">#{order._id.slice(-8).toUpperCase()}</p>

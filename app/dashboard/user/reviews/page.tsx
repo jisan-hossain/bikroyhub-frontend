@@ -56,7 +56,7 @@ export default function UserReviewsPage() {
                   <p className="font-semibold">{review.listing?.title || "Order item"}</p>
                   <p className="text-xs text-muted-foreground">Reviewed {formatDate(review.createdAt)}</p>
                 </div>
-                <span className="text-amber-500">
+                <span className="text-gold-700">
                   {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
                 </span>
               </div>

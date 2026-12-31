@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Eye, Pencil, PlusCircle, Trash2 } from "lucide-react";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PaginationBar } from "@/components/ui/DataStates";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import { badgeClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
 import { listingStatusStyles } from "@/lib/badges";
@@ -80,7 +81,7 @@ export default function SellerListingsPage() {
               setPage(1);
             }}
             className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              status === item ? "bg-emerald-600 text-white" : "border border-border bg-card hover:bg-muted"
+              status === item ? "bg-brand-600 text-white" : "border border-border bg-card hover:bg-muted"
             }`}
           >
             {item ? statusLabel(item) : "All"}
@@ -88,7 +89,7 @@ export default function SellerListingsPage() {
         ))}
       </div>
 
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4"><ErrorBlock message={error} onRetry={load} /></div>}
 
       {loading ? (
@@ -109,16 +110,18 @@ export default function SellerListingsPage() {
             {listings.map((listing) => (
               <div key={listing._id} className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:flex-row">
                 <div className="h-24 w-full shrink-0 overflow-hidden rounded-lg bg-muted sm:w-28">
-                  {listing.images?.[0] ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={listing.images[0]} alt={listing.title} className="h-full w-full object-cover" />
-                  ) : null}
+                  <SafeImage
+                    src={listing.images?.[0]}
+                    alt={listing.title}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/listings/${listing._id}`} className="font-semibold hover:text-emerald-600">{listing.title}</Link>
+                    <Link href={`/listings/${listing._id}`} className="font-semibold hover:text-brand-600">{listing.title}</Link>
                     <span className={`${badgeClass} ${listingStatusStyles[listing.status] || "bg-muted"}`}>{statusLabel(listing.status)}</span>
-                    {listing.isFeatured && <span className={`${badgeClass} bg-amber-100 text-amber-800`}>Featured</span>}
+                    {listing.isFeatured && <span className={`${badgeClass} bg-gold-100 text-gold-800`}>Featured</span>}
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{listing.description}</p>
                   {listing.status === "rejected" && listing.rejectionReason && (

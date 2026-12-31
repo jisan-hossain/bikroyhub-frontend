@@ -16,8 +16,9 @@ import {
   PackageSearch,
 } from "lucide-react";
 import ListingCard from "@/components/listings/ListingCard";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
-import { pageContainerClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
+import { pageContainerClass, primaryButtonClass } from "@/lib/ui";
 import type { Category, Listing } from "@/lib/types";
 
 const steps = [
@@ -69,20 +70,20 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white">
         <div className={`${pageContainerClass} grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24`}>
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-100">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-brand-100">
               <Sparkles className="h-3.5 w-3.5" /> Bangladesh&apos;s community marketplace
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Buy &amp; sell pre-loved products with confidence.
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-emerald-50/85">
+            <p className="mt-4 max-w-xl text-base leading-7 text-brand-50/85">
               Bechedaw.com connects local buyers and sellers with moderated listings, verified sellers, secure Stripe payments and an AI shopping assistant.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/become-seller" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold text-emerald-950 transition hover:bg-amber-300">
+              <Link href="/become-seller" className="inline-flex items-center gap-2 rounded-lg bg-gold-400 px-5 py-3 text-sm font-bold text-brand-950 transition hover:bg-gold-300">
                 <Store className="h-4 w-4" /> Start Selling
               </Link>
               <Link href="/listings" className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
@@ -90,20 +91,19 @@ export default function HomePage() {
               </Link>
             </div>
             {categories.length > 0 && (
-              <p className="mt-6 text-xs text-emerald-100/75">
+              <p className="mt-6 text-xs text-brand-100/75">
                 Popular: {categories.slice(0, 5).map((category) => category.name).join(" · ")}
               </p>
             )}
           </div>
           <div className="relative hidden lg:block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
+            <SafeImage
+              src="/images/hero-marketplace.svg"
               alt="Community marketplace shopping"
               className="aspect-[4/3] w-full rounded-3xl border border-white/15 object-cover shadow-2xl"
             />
-            <div className="absolute -bottom-5 -left-5 rounded-2xl border border-white/15 bg-emerald-950/90 p-4 shadow-xl backdrop-blur">
-              <p className="text-xs text-emerald-200">Secure checkout</p>
+            <div className="absolute -bottom-5 -left-5 rounded-2xl border border-white/15 bg-brand-950/90 p-4 shadow-xl backdrop-blur">
+              <p className="text-xs text-brand-200">Secure checkout</p>
               <p className="mt-1 text-sm font-bold">Verified by our server</p>
             </div>
           </div>
@@ -113,10 +113,10 @@ export default function HomePage() {
       <section className={`${pageContainerClass} py-14`}>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Handpicked for you</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Handpicked for you</p>
             <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Featured Listings</h2>
           </div>
-          <Link href="/listings" className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:underline">
+          <Link href="/listings" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
             View all listings <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -152,7 +152,7 @@ export default function HomePage() {
 
       <section className={`${pageContainerClass} pb-14`}>
         <div className="mb-6">
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Browse by type</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Browse by type</p>
           <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Popular Categories</h2>
         </div>
         {loadingCategories ? (
@@ -171,7 +171,7 @@ export default function HomePage() {
               <Link
                 key={category._id}
                 href={`/listings?categoryId=${category._id}`}
-                className="rounded-xl border border-border bg-card p-4 text-center transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-md"
+                className="rounded-xl border border-border bg-card p-4 text-center transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md"
               >
                 <div className="text-3xl">{categoryEmoji[category.name.toLowerCase()] || "🛍️"}</div>
                 <p className="mt-2 text-sm font-semibold">{category.name}</p>
@@ -185,7 +185,7 @@ export default function HomePage() {
       <section className="border-y border-border bg-muted/30 py-14">
         <div className={pageContainerClass}>
           <div className="mb-8 text-center">
-            <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Simple &amp; safe</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Simple &amp; safe</p>
             <h2 className="mt-1 text-2xl font-bold sm:text-3xl">How It Works</h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -194,7 +194,7 @@ export default function HomePage() {
               return (
                 <div key={step.title} className="rounded-xl border border-border bg-card p-5">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="text-2xl font-extrabold text-muted-foreground/30">0{index + 1}</span>
@@ -210,7 +210,7 @@ export default function HomePage() {
 
       <section className={`${pageContainerClass} py-14`}>
         <div className="mb-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Built for trust</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Built for trust</p>
           <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Why Choose Bechedaw?</h2>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -218,7 +218,7 @@ export default function HomePage() {
             const Icon = item.icon;
             return (
               <div key={item.title} className="rounded-xl border border-border bg-card p-5 text-center">
-                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-3 text-sm font-semibold">{item.title}</h3>
@@ -230,15 +230,15 @@ export default function HomePage() {
       </section>
 
       <section className={`${pageContainerClass} pb-16`}>
-        <div className="flex flex-col items-center justify-between gap-5 rounded-2xl bg-emerald-950 px-6 py-10 text-center text-white sm:flex-row sm:text-left lg:px-10">
+        <div className="flex flex-col items-center justify-between gap-5 rounded-2xl bg-brand-950 px-6 py-10 text-center text-white sm:flex-row sm:text-left lg:px-10">
           <div>
             <h2 className="text-2xl font-bold">Have something to sell?</h2>
-            <p className="mt-2 max-w-xl text-sm text-emerald-100/80">
+            <p className="mt-2 max-w-xl text-sm text-brand-100/80">
               List your unused items, reach local buyers and get paid securely through Stripe Checkout.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/become-seller" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold text-emerald-950 hover:bg-amber-300">
+            <Link href="/become-seller" className="inline-flex items-center gap-2 rounded-lg bg-gold-400 px-5 py-3 text-sm font-bold text-brand-950 hover:bg-gold-300">
               Start Selling <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/assistant" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold hover:bg-white/10">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PaginationBar } from "@/components/ui/DataStates";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import { badgeClass, cardClass, secondaryButtonClass } from "@/lib/ui";
 import { orderStatusStyles, paymentStatusStyles } from "@/lib/badges";
@@ -52,7 +53,7 @@ export default function OrdersPanel({ mode }: { mode: "buyer" | "seller" }) {
               setPage(1);
             }}
             className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              status === item ? "bg-emerald-600 text-white" : "border border-border bg-card hover:bg-muted"
+              status === item ? "bg-brand-600 text-white" : "border border-border bg-card hover:bg-muted"
             }`}
           >
             {item ? statusLabel(item) : "All"}
@@ -85,10 +86,12 @@ export default function OrdersPanel({ mode }: { mode: "buyer" | "seller" }) {
           {orders.map((order) => (
             <div key={order._id} className={`${cardClass} flex flex-col gap-4 sm:flex-row sm:items-center`}>
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-muted">
-                {order.listing?.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={order.listing.image} alt={order.listing.title || "Order item"} className="h-full w-full object-cover" />
-                ) : null}
+                <SafeImage
+                  src={order.listing?.image}
+                  alt={order.listing?.title || "Order item"}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{order.listing?.title || "Listing"}</p>
@@ -106,7 +109,7 @@ export default function OrdersPanel({ mode }: { mode: "buyer" | "seller" }) {
                 </div>
               </div>
               <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-                <p className="text-lg font-bold text-emerald-600">{formatTaka(order.amount)}</p>
+                <p className="text-lg font-bold text-brand-600">{formatTaka(order.amount)}</p>
                 <Link href={`/dashboard/user/orders/${order._id}`} className={secondaryButtonClass}>
                   {mode === "seller" ? "Manage Order" : "View Details"}
                 </Link>

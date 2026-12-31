@@ -28,11 +28,11 @@ const values = [
 export default function AboutPage() {
   return (
     <div>
-      <section className="border-b border-border bg-emerald-950 py-16 text-white">
+      <section className="border-b border-border bg-brand-950 py-16 text-white">
         <div className={`${pageContainerClass} max-w-4xl`}>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-300">About Us</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-300">About Us</p>
           <h1 className="mt-2 text-4xl font-extrabold">Bechedaw.com — a trusted community marketplace</h1>
-          <p className="mt-4 max-w-2xl text-emerald-50/85">
+          <p className="mt-4 max-w-2xl text-brand-50/85">
             Bechedaw.com helps people across Bangladesh buy and sell pre-owned products safely. We combine
             moderated listings, verified sellers and secure Stripe payments so every transaction is clear and reliable.
           </p>
@@ -59,14 +59,14 @@ export default function AboutPage() {
       </section>
 
       <section className={`${pageContainerClass} pb-14`}>
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">What we stand for</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">What we stand for</p>
         <h2 className="mt-1 text-2xl font-bold">Our Values</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value) => {
             const Icon = value.icon;
             return (
               <div key={value.title} className="rounded-xl border border-border bg-card p-5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-3 font-semibold">{value.title}</h3>
@@ -78,10 +78,10 @@ export default function AboutPage() {
       </section>
 
       <section className={`${pageContainerClass} pb-16`}>
-        <div className="rounded-2xl bg-emerald-950 px-6 py-10 text-center text-white">
-          <Sparkles className="mx-auto h-8 w-8 text-amber-400" />
+        <div className="rounded-2xl bg-brand-950 px-6 py-10 text-center text-white">
+          <Sparkles className="mx-auto h-8 w-8 text-gold-400" />
           <h2 className="mt-3 text-2xl font-bold">Ready to buy or sell?</h2>
-          <p className="mt-2 text-sm text-emerald-100/80">Join the Bechedaw community today.</p>
+          <p className="mt-2 text-sm text-brand-100/80">Join the Bechedaw community today.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link href="/listings" className={primaryButtonClass}>
               Browse Listings

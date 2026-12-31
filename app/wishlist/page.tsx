@@ -34,7 +34,7 @@ export default function WishlistPage() {
   return (
     <div className={`${pageContainerClass} py-8`}>
       <div className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Saved items</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Saved items</p>
         <h1 className="mt-1 flex items-center gap-2 text-3xl font-bold">
           <Heart className="h-7 w-7 text-red-500" /> My Wishlist
         </h1>

@@ -66,7 +66,7 @@ export default function UserDashboardPage() {
           <div className={cardClass}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold">Recent Orders</h2>
-              <Link href="/dashboard/user/orders" className="text-sm font-semibold text-emerald-600 hover:underline">
+              <Link href="/dashboard/user/orders" className="text-sm font-semibold text-brand-600 hover:underline">
                 View all
               </Link>
             </div>
@@ -75,7 +75,7 @@ export default function UserDashboardPage() {
                 title="No orders yet"
                 text="When you buy a listing, your orders will appear here."
                 action={
-                  <Link href="/listings" className="text-sm font-semibold text-emerald-600 hover:underline">
+                  <Link href="/listings" className="text-sm font-semibold text-brand-600 hover:underline">
                     Browse listings
                   </Link>
                 }
@@ -96,7 +96,7 @@ export default function UserDashboardPage() {
                     {data.recentOrders.map((order) => (
                       <tr key={order._id} className="border-b border-border/60 last:border-0">
                         <td className="py-3 pr-3">
-                          <Link href={`/dashboard/user/orders/${order._id}`} className="font-medium hover:text-emerald-600">
+                          <Link href={`/dashboard/user/orders/${order._id}`} className="font-medium hover:text-brand-600">
                             {order.listing?.title || "Listing"}
                           </Link>
                         </td>
@@ -123,7 +123,7 @@ export default function UserDashboardPage() {
           <div className={cardClass}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold">Recent Reviews</h2>
-              <Link href="/dashboard/user/reviews" className="text-sm font-semibold text-emerald-600 hover:underline">
+              <Link href="/dashboard/user/reviews" className="text-sm font-semibold text-brand-600 hover:underline">
                 View all
               </Link>
             </div>
@@ -135,7 +135,7 @@ export default function UserDashboardPage() {
                   <li key={review._id} className="rounded-lg border border-border p-3 text-sm">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-medium">{review.listingTitle || "Order"}</p>
-                      <span className="text-amber-600">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
+                      <span className="text-gold-700">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
                     </div>
                     <p className="mt-1 text-muted-foreground">{review.comment}</p>
                   </li>

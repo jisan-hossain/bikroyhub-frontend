@@ -69,11 +69,11 @@ export default function AdminDashboardPage() {
           </div>
 
           {data.stats.pendingSellerApplications > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-200 bg-gold-50 px-4 py-3 text-sm text-gold-900">
               <span>
                 <strong>{data.stats.pendingSellerApplications}</strong> seller application(s) are waiting for review.
               </span>
-              <Link href="/dashboard/admin/sellers" className="font-semibold text-emerald-700 hover:underline">Review sellers</Link>
+              <Link href="/dashboard/admin/sellers" className="font-semibold text-brand-700 hover:underline">Review sellers</Link>
             </div>
           )}
 
@@ -91,7 +91,7 @@ export default function AdminDashboardPage() {
                     <div key={row.month} className="flex flex-1 flex-col items-center gap-1">
                       <span className="text-[10px] font-medium text-muted-foreground">{formatTaka(row.revenue)}</span>
                       <div
-                        className="w-full rounded-t-md bg-emerald-500"
+                        className="w-full rounded-t-md bg-brand-500"
                         style={{ height: `${Math.max(6, (row.revenue / maxRevenue) * 130)}px` }}
                         title={`${row.month}: ${formatTaka(row.revenue)} (${row.count} payments)`}
                       />
@@ -157,7 +157,7 @@ export default function AdminDashboardPage() {
                         <span className="font-semibold">{row.count}</span>
                       </div>
                       <div className="h-2 overflow-hidden rounded-full bg-muted">
-                        <div className="h-full bg-emerald-500" style={{ width: `${(row.count / maxCategory) * 100}%` }} />
+                        <div className="h-full bg-brand-500" style={{ width: `${(row.count / maxCategory) * 100}%` }} />
                       </div>
                     </div>
                   ))
@@ -174,8 +174,8 @@ export default function AdminDashboardPage() {
                   data.sellerApprovalTrends.slice(-6).map((row) => (
                     <div key={row.month} className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2 text-xs">
                       <span className="font-medium">{row.month}</span>
-                      <span className="text-emerald-700">{row.approved} approved</span>
-                      <span className="text-amber-700">{row.pending} pending</span>
+                      <span className="text-brand-700">{row.approved} approved</span>
+                      <span className="text-gold-700">{row.pending} pending</span>
                       <span className="text-red-700">{row.rejected} rejected</span>
                     </div>
                   ))
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
               { href: "/dashboard/admin/orders", label: "Manage Orders" },
               { href: "/dashboard/admin/payments", label: "View Transactions" },
             ].map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-xl border border-border bg-card px-4 py-4 text-sm font-semibold shadow-sm transition hover:border-emerald-500 hover:text-emerald-700">
+              <Link key={item.href} href={item.href} className="rounded-xl border border-border bg-card px-4 py-4 text-sm font-semibold shadow-sm transition hover:border-brand-500 hover:text-brand-700">
                 {item.label} →
               </Link>
             ))}

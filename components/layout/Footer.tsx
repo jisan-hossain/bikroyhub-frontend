@@ -35,10 +35,10 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
               <Store className="h-5 w-5" />
             </span>
-            <span className="text-lg font-bold">Bechedaw<span className="text-emerald-600">.com</span></span>
+            <span className="text-lg font-bold">Bechedaw<span className="text-brand-600">.com</span></span>
           </Link>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Bangladesh&apos;s community buy &amp; sell marketplace. Buy and sell pre-owned products safely with verified sellers and moderated listings.
@@ -61,20 +61,20 @@ export default function Footer() {
         <div>
           <h3 className="font-semibold">Quick Links</h3>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/" className="hover:text-emerald-600">Home</Link></li>
-            <li><Link href="/listings" className="hover:text-emerald-600">Browse Listings</Link></li>
-            <li><Link href="/categories" className="hover:text-emerald-600">Categories</Link></li>
-            <li><Link href="/assistant" className="hover:text-emerald-600">Bechedaw Assistant</Link></li>
-            <li><Link href="/become-seller" className="hover:text-emerald-600">Become a Seller</Link></li>
+            <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
+            <li><Link href="/listings" className="hover:text-brand-600">Browse Listings</Link></li>
+            <li><Link href="/categories" className="hover:text-brand-600">Categories</Link></li>
+            <li><Link href="/assistant" className="hover:text-brand-600">Bechedaw Assistant</Link></li>
+            <li><Link href="/become-seller" className="hover:text-brand-600">Become a Seller</Link></li>
           </ul>
         </div>
 
         <div>
           <h3 className="font-semibold">Company</h3>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/about" className="hover:text-emerald-600">About Us</Link></li>
-            <li><Link href="/contact" className="hover:text-emerald-600">Contact</Link></li>
-            <li><Link href="/terms" className="hover:text-emerald-600">Terms &amp; Conditions</Link></li>
+            <li><Link href="/about" className="hover:text-brand-600">About Us</Link></li>
+            <li><Link href="/contact" className="hover:text-brand-600">Contact</Link></li>
+            <li><Link href="/terms" className="hover:text-brand-600">Terms &amp; Conditions</Link></li>
           </ul>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> support@bechedaw.com</li>
@@ -97,12 +97,12 @@ export default function Footer() {
             <button
               type="submit"
               disabled={state === "loading"}
-              className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="w-full rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
             >
               {state === "loading" ? "Subscribing..." : "Subscribe"}
             </button>
             {message && (
-              <p className={`text-xs ${state === "error" ? "text-red-600" : "text-emerald-600"}`}>{message}</p>
+              <p className={`text-xs ${state === "error" ? "text-red-600" : "text-brand-600"}`}>{message}</p>
             )}
           </form>
         </div>

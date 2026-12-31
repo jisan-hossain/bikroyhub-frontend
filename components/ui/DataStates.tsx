@@ -5,7 +5,7 @@ import { primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
 export function LoadingBlock({ label = "Loading..." }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-3 rounded-xl border border-border bg-card py-14 text-sm text-muted-foreground">
-      <span className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
+      <span className="h-5 w-5 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
       {label}
     </div>
   );

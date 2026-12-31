@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, RefreshCw, Star, Truck, XCircle } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import { badgeClass, cardClass, inputClass, labelClass, pageContainerClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
 import { orderStatusStyles, paymentStatusStyles } from "@/lib/badges";
@@ -112,7 +113,7 @@ export default function OrderDetailPage() {
       <div className="mx-auto max-w-4xl">
         <Link
           href={isSeller && !isBuyer ? "/dashboard/seller/sales" : isAdmin && !isBuyer ? "/dashboard/admin/orders" : "/dashboard/user/orders"}
-          className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-emerald-600"
+          className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-brand-600"
         >
           <ArrowLeft className="h-4 w-4" /> Back to orders
         </Link>
@@ -130,7 +131,7 @@ export default function OrderDetailPage() {
           </div>
         </div>
 
-        {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+        {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
         {actionError && <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{actionError}</div>}
 
         <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
@@ -139,16 +140,17 @@ export default function OrderDetailPage() {
               <h2 className="mb-3 font-semibold">Product</h2>
               <div className="flex gap-4">
                 <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-muted">
-                  {order.listing?.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={order.listing.image} alt={order.listing.title || "Product"} className="h-full w-full object-cover" />
-                  ) : null}
+                  <SafeImage
+                    src={order.listing?.image}
+                    alt={order.listing?.title || "Product"}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <div>
                   <p className="font-semibold">{order.listing?.title || "Listing"}</p>
                   {order.listing?.condition && <p className="mt-1 text-xs text-muted-foreground">Condition: {statusLabel(order.listing.condition)}</p>}
                   {order.listing?.location && <p className="text-xs text-muted-foreground">Location: {order.listing.location}</p>}
-                  <Link href={`/listings/${order.listingId}`} className="mt-2 inline-block text-xs font-semibold text-emerald-600 hover:underline">
+                  <Link href={`/listings/${order.listingId}`} className="mt-2 inline-block text-xs font-semibold text-brand-600 hover:underline">
                     View listing page
                   </Link>
                 </div>
@@ -176,14 +178,14 @@ export default function OrderDetailPage() {
               <div className={cardClass}>
                 <h2 className="mb-3 font-semibold">Order Timeline</h2>
                 <ol className="space-y-3 text-sm">
-                  <li className="flex items-center gap-2 text-emerald-700"><CheckCircle2 className="h-4 w-4" /> Order created</li>
-                  <li className={`flex items-center gap-2 ${order.paymentStatus === "paid" ? "text-emerald-700" : "text-muted-foreground"}`}>
+                  <li className="flex items-center gap-2 text-brand-700"><CheckCircle2 className="h-4 w-4" /> Order created</li>
+                  <li className={`flex items-center gap-2 ${order.paymentStatus === "paid" ? "text-brand-700" : "text-muted-foreground"}`}>
                     <CheckCircle2 className="h-4 w-4" /> Payment verified
                   </li>
-                  <li className={`flex items-center gap-2 ${["shipped", "delivered"].includes(order.status) ? "text-emerald-700" : "text-muted-foreground"}`}>
+                  <li className={`flex items-center gap-2 ${["shipped", "delivered"].includes(order.status) ? "text-brand-700" : "text-muted-foreground"}`}>
                     <Truck className="h-4 w-4" /> Shipped by seller
                   </li>
-                  <li className={`flex items-center gap-2 ${order.status === "delivered" ? "text-emerald-700" : "text-muted-foreground"}`}>
+                  <li className={`flex items-center gap-2 ${order.status === "delivered" ? "text-brand-700" : "text-muted-foreground"}`}>
                     <CheckCircle2 className="h-4 w-4" /> Delivered to buyer
                   </li>
                 </ol>
@@ -195,7 +197,7 @@ export default function OrderDetailPage() {
                 <h2 className="mb-3 font-semibold">Your Review</h2>
                 {review ? (
                   <div>
-                    <p className="text-amber-500">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</p>
+                    <p className="text-gold-700">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{review.comment}</p>
                   </div>
                 ) : (
@@ -224,7 +226,7 @@ export default function OrderDetailPage() {
                 <div className="flex justify-between"><dt className="text-muted-foreground">Item price</dt><dd>{formatTaka(order.amount)}</dd></div>
                 <div className="flex justify-between"><dt className="text-muted-foreground">Currency</dt><dd className="uppercase">{order.currency || "bdt"}</dd></div>
                 <div className="mt-2 flex justify-between border-t border-border pt-2 text-base font-bold">
-                  <dt>Total</dt><dd className="text-emerald-600">{formatTaka(order.amount)}</dd>
+                  <dt>Total</dt><dd className="text-brand-600">{formatTaka(order.amount)}</dd>
                 </div>
               </dl>
               {payment && (

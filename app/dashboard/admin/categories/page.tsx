@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import DashboardShell from "@/components/dashboard/DashboardShell";
-import { EmptyBlock, ErrorBlock, LoadingBlock } from "@/components/ui/DataStates";
+import { EmptyBlock, LoadingBlock } from "@/components/ui/DataStates";
 import { apiFetch } from "@/lib/api";
 import { badgeClass, cardClass, inputClass, labelClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
 import { formatDate } from "@/lib/utils";
@@ -94,7 +94,7 @@ export default function AdminCategoriesPage() {
 
   return (
     <DashboardShell role="admin" title="Manage Categories" description="Create and organize marketplace categories.">
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
 
       <form onSubmit={onSubmit} className={`${cardClass} mb-6 max-w-2xl`}>
@@ -121,7 +121,7 @@ export default function AdminCategoriesPage() {
           <textarea id="cat-description" rows={2} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputClass} />
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} className="h-4 w-4 accent-emerald-600" />
+          <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} className="h-4 w-4 accent-brand-600" />
           Active (visible on the public site)
         </label>
         <button type="submit" disabled={saving} className={`${primaryButtonClass} mt-4`}>
@@ -156,7 +156,7 @@ export default function AdminCategoriesPage() {
                   <td className="px-4 py-3 text-xs text-muted-foreground">{category.slug}</td>
                   <td className="px-4 py-3">{category.listingCount || 0}</td>
                   <td className="px-4 py-3">
-                    <span className={`${badgeClass} ${category.isActive ? "bg-emerald-100 text-emerald-700" : "bg-muted text-muted-foreground"}`}>
+                    <span className={`${badgeClass} ${category.isActive ? "bg-brand-100 text-brand-700" : "bg-muted text-muted-foreground"}`}>
                       {category.isActive ? "Active" : "Inactive"}
                     </span>
                   </td>

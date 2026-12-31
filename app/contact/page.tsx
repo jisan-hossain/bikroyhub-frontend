@@ -32,7 +32,7 @@ export default function ContactPage() {
   return (
     <div className={`${pageContainerClass} py-12`}>
       <div className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Get in touch</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Get in touch</p>
         <h1 className="mt-1 text-3xl font-bold">Contact Us</h1>
         <p className="mt-1 text-sm text-muted-foreground">Questions about buying, selling or payments? Send us a message.</p>
       </div>
@@ -57,7 +57,7 @@ export default function ContactPage() {
             <textarea id="contact-message" required minLength={10} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={inputClass} />
           </div>
           {message && (
-            <p className={`mt-3 rounded-lg px-3 py-2 text-sm ${state === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}`}>{message}</p>
+            <p className={`mt-3 rounded-lg px-3 py-2 text-sm ${state === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-700"}`}>{message}</p>
           )}
           <button type="submit" disabled={state === "loading"} className={`${primaryButtonClass} mt-4`}>
             <Send className="h-4 w-4" /> {state === "loading" ? "Sending..." : "Send Message"}
@@ -65,17 +65,17 @@ export default function ContactPage() {
         </form>
         <div className="space-y-4">
           <div className={cardClass}>
-            <Mail className="h-5 w-5 text-emerald-600" />
+            <Mail className="h-5 w-5 text-brand-600" />
             <h2 className="mt-2 font-semibold">Email</h2>
             <p className="mt-1 text-sm text-muted-foreground">support@bechedaw.com</p>
           </div>
           <div className={cardClass}>
-            <Phone className="h-5 w-5 text-emerald-600" />
+            <Phone className="h-5 w-5 text-brand-600" />
             <h2 className="mt-2 font-semibold">Phone</h2>
             <p className="mt-1 text-sm text-muted-foreground">+880 1700-000000 (Sat–Thu, 10am–6pm)</p>
           </div>
           <div className={cardClass}>
-            <MapPin className="h-5 w-5 text-emerald-600" />
+            <MapPin className="h-5 w-5 text-brand-600" />
             <h2 className="mt-2 font-semibold">Office</h2>
             <p className="mt-1 text-sm text-muted-foreground">Dhaka, Bangladesh</p>
           </div>

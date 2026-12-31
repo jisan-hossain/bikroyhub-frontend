@@ -6,8 +6,8 @@ export default function NotFound() {
   return (
     <div className={`${pageContainerClass} py-20`}>
       <div className="mx-auto max-w-md rounded-xl border border-border bg-card p-8 text-center">
-        <SearchX className="mx-auto h-12 w-12 text-emerald-600" />
-        <p className="mt-4 text-5xl font-extrabold text-emerald-600">404</p>
+        <SearchX className="mx-auto h-12 w-12 text-brand-600" />
+        <p className="mt-4 text-5xl font-extrabold text-brand-600">404</p>
         <h1 className="mt-2 text-2xl font-bold">Page not found</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you are looking for does not exist or may have been moved.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Clock, DollarSign, Package, PlusCircle, ShoppingBag, Truck } from "lucide-react";
+import { Clock, DollarSign, Package, PlusCircle, Truck } from "lucide-react";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import StatCard from "@/components/dashboard/StatCard";
 import { EmptyBlock, ErrorBlock, LoadingBlock } from "@/components/ui/DataStates";
@@ -85,7 +85,7 @@ export default function SellerDashboardPage() {
                     <div key={row.month} className="flex flex-1 flex-col items-center gap-1">
                       <span className="text-[10px] font-medium text-muted-foreground">{formatTaka(row.revenue)}</span>
                       <div
-                        className="w-full rounded-t-md bg-emerald-500"
+                        className="w-full rounded-t-md bg-brand-500"
                         style={{ height: `${Math.max(6, (row.revenue / maxRevenue) * 120)}px` }}
                         title={`${row.month}: ${formatTaka(row.revenue)} (${row.count} orders)`}
                       />
@@ -100,8 +100,8 @@ export default function SellerDashboardPage() {
               <h2 className="font-semibold">Listing Breakdown</h2>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
-                  ["Active", data.stats.activeListings, "bg-emerald-500"],
-                  ["Pending review", data.stats.pendingListings, "bg-amber-500"],
+                  ["Active", data.stats.activeListings, "bg-brand-500"],
+                  ["Pending review", data.stats.pendingListings, "bg-gold-500"],
                   ["Sold", data.stats.soldListings, "bg-slate-500"],
                   ["Rejected", data.stats.rejectedListings, "bg-red-500"],
                 ].map(([label, value, color]) => (
@@ -125,7 +125,7 @@ export default function SellerDashboardPage() {
           <div className={cardClass}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold">Recent Orders</h2>
-              <Link href="/dashboard/seller/sales" className="text-sm font-semibold text-emerald-600 hover:underline">View all sales</Link>
+              <Link href="/dashboard/seller/sales" className="text-sm font-semibold text-brand-600 hover:underline">View all sales</Link>
             </div>
             {data.recentOrders.length === 0 ? (
               <EmptyBlock title="No orders yet" text="When a buyer pays for one of your listings, the order will show up here." />
@@ -145,7 +145,7 @@ export default function SellerDashboardPage() {
                     {data.recentOrders.map((order) => (
                       <tr key={order._id} className="border-b border-border/60 last:border-0">
                         <td className="py-3 pr-3">
-                          <Link href={`/dashboard/user/orders/${order._id}`} className="font-medium hover:text-emerald-600">
+                          <Link href={`/dashboard/user/orders/${order._id}`} className="font-medium hover:text-brand-600">
                             {order.listing?.title || "Listing"}
                           </Link>
                         </td>

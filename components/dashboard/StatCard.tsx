@@ -15,7 +15,7 @@ export default function StatCard({
     <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
           <Icon className="h-4 w-4" />
         </span>
       </div>

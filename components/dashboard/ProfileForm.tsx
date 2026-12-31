@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Save } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import { cardClass, inputClass, labelClass, primaryButtonClass } from "@/lib/ui";
 import type { MarketUser } from "@/lib/types";
@@ -78,10 +79,14 @@ export default function ProfileForm({ seller = false }: { seller?: boolean }) {
     <form onSubmit={onSubmit} className={`${cardClass} max-w-2xl`}>
       <div className="mb-4 flex items-center gap-3">
         {form.profileImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={form.profileImage} alt={form.name} className="h-14 w-14 rounded-full object-cover" />
+          <SafeImage
+            src={form.profileImage}
+            fallback="/images/avatar-placeholder.svg"
+            alt={form.name}
+            className="h-14 w-14 rounded-full object-cover"
+          />
         ) : (
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-xl font-bold text-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-xl font-bold text-white">
             {(form.name || user?.name || "U").charAt(0).toUpperCase()}
           </span>
         )}
@@ -95,7 +100,7 @@ export default function ProfileForm({ seller = false }: { seller?: boolean }) {
       </div>
 
       {error && <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

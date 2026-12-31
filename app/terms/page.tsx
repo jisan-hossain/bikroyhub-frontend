@@ -3,7 +3,7 @@ import { pageContainerClass } from "@/lib/ui";
 export default function TermsPage() {
   return (
     <div className={`${pageContainerClass} max-w-4xl py-12`}>
-      <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">Legal</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">Legal</p>
       <h1 className="mt-1 text-3xl font-bold">Terms &amp; Conditions</h1>
       <p className="mt-2 text-sm text-muted-foreground">Last updated: December 2026</p>
       <div className="mt-8 space-y-6 rounded-xl border border-border bg-card p-6 text-sm leading-7 text-muted-foreground">

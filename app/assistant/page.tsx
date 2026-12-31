@@ -101,15 +101,15 @@ export default function AssistantPage() {
     <div className={`${pageContainerClass} py-8`}>
       <div className="mx-auto max-w-4xl">
         <div className="mb-5">
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-600">AI Shopping Helper</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">AI Shopping Helper</p>
           <h1 className="mt-1 flex items-center gap-2 text-3xl font-bold">
-            <Bot className="h-7 w-7 text-emerald-600" /> Bechedaw Assistant
+            <Bot className="h-7 w-7 text-brand-600" /> Bechedaw Assistant
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Describe the product you need and get real, active listings from Bechedaw.com. No made-up products or prices.
           </p>
           {configured === false && (
-            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            <p className="mt-2 rounded-lg bg-gold-50 px-3 py-2 text-xs text-gold-800">
               Gemini AI is not configured on this server, so the assistant is using smart keyword search instead.
             </p>
           )}
@@ -120,7 +120,7 @@ export default function AssistantPage() {
             {messages.map((message, index) => (
               <div key={index} className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}>
                 {message.role === "assistant" && (
-                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     <Bot className="h-4 w-4" />
                   </span>
                 )}
@@ -128,14 +128,14 @@ export default function AssistantPage() {
                   <div
                     className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-6 ${
                       message.role === "user"
-                        ? "rounded-tr-sm bg-emerald-600 text-white"
+                        ? "rounded-tr-sm bg-brand-600 text-white"
                         : "rounded-tl-sm bg-muted text-foreground"
                     }`}
                   >
                     {message.content}
                   </div>
                   {message.notice && (
-                    <p className="mt-1 text-xs text-amber-700">{message.notice}</p>
+                    <p className="mt-1 text-xs text-gold-700">{message.notice}</p>
                   )}
                   {message.categories && message.categories.length > 0 && (
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -151,7 +151,7 @@ export default function AssistantPage() {
                   )}
                 </div>
                 {message.role === "user" && (
-                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
                     <User className="h-4 w-4" />
                   </span>
                 )}
@@ -159,7 +159,7 @@ export default function AssistantPage() {
             ))}
             {busy && (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
                 Searching active listings...
               </div>
             )}
@@ -175,7 +175,7 @@ export default function AssistantPage() {
                     type="button"
                     onClick={() => send(suggestion)}
                     disabled={busy}
-                    className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground hover:border-emerald-500 hover:text-emerald-700"
+                    className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground hover:border-brand-500 hover:text-brand-700"
                   >
                     <Sparkles className="mr-1 inline h-3 w-3" /> {suggestion}
                   </button>
@@ -203,7 +203,7 @@ export default function AssistantPage() {
             </form>
             <p className="mt-2 text-[11px] text-muted-foreground">
               The assistant only recommends from available database listings. Always check the listing page before paying.{" "}
-              <Link href="/listings" className="font-semibold text-emerald-600 hover:underline">
+              <Link href="/listings" className="font-semibold text-brand-600 hover:underline">
                 Browse all listings
               </Link>
             </p>

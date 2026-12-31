@@ -21,7 +21,7 @@ export default function DashboardRedirectPage() {
 
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-600 border-t-transparent" />
       <p className="text-sm text-muted-foreground">Opening your dashboard...</p>
     </div>
   );

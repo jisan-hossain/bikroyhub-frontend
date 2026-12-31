@@ -23,8 +23,8 @@ interface SellerApplication {
 }
 
 const statusStyles: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-emerald-100 text-emerald-700",
+  pending: "bg-gold-100 text-gold-800",
+  approved: "bg-brand-100 text-brand-700",
   rejected: "bg-red-100 text-red-700",
 };
 const statuses = ["", "pending", "approved", "rejected"];
@@ -89,14 +89,14 @@ export default function AdminSellersPage() {
             key={item || "all"}
             type="button"
             onClick={() => { setStatus(item); setPage(1); }}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${status === item ? "bg-emerald-600 text-white" : "border border-border bg-card hover:bg-muted"}`}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${status === item ? "bg-brand-600 text-white" : "border border-border bg-card hover:bg-muted"}`}
           >
             {item ? statusLabel(item) : "All"}
           </button>
         ))}
       </div>
 
-      {message && <div className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
+      {message && <div className="mb-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700">{message}</div>}
       {error && <div className="mb-4"><ErrorBlock message={error} onRetry={load} /></div>}
 
       {loading ? (
@@ -121,7 +121,7 @@ export default function AdminSellersPage() {
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                   <span className="text-muted-foreground">Document:</span>
                   {/^https?:\/\//i.test(app.nidOrDocument) ? (
-                    <a href={app.nidOrDocument} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-emerald-600 hover:underline">
+                    <a href={app.nidOrDocument} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand-600 hover:underline">
                       Open document <ExternalLink className="h-3 w-3" />
                     </a>
                   ) : (

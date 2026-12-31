@@ -83,7 +83,7 @@ export default function PaymentSuccessPage() {
       <div className={`${cardClass} mx-auto max-w-2xl`}>
         {(state === "loading" || state === "verifying") && (
           <div className="py-8 text-center">
-            <Loader2 className="mx-auto h-12 w-12 animate-spin text-emerald-600" />
+            <Loader2 className="mx-auto h-12 w-12 animate-spin text-brand-600" />
             <h1 className="mt-4 text-2xl font-bold">Verifying your payment...</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               We are checking the payment securely with Stripe. Please keep this page open.
@@ -94,7 +94,7 @@ export default function PaymentSuccessPage() {
         {state === "success" && data && (
           <div>
             <div className="text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-100 text-brand-600">
                 <CheckCircle2 className="h-9 w-9" />
               </span>
               <h1 className="mt-4 text-2xl font-bold">Payment Verified</h1>
@@ -108,7 +108,7 @@ export default function PaymentSuccessPage() {
             <div className="mt-6 rounded-xl border border-border bg-muted/30 p-4 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-semibold">{data.order.listing?.title || "Order item"}</p>
-                <span className={`${badgeClass} bg-emerald-100 text-emerald-700`}>{statusLabel(data.order.status)}</span>
+                <span className={`${badgeClass} bg-brand-100 text-brand-700`}>{statusLabel(data.order.status)}</span>
               </div>
               <dl className="mt-3 grid gap-2 sm:grid-cols-2">
                 <div className="flex justify-between gap-2 sm:block">
@@ -117,7 +117,7 @@ export default function PaymentSuccessPage() {
                 </div>
                 <div className="flex justify-between gap-2 sm:block">
                   <dt className="text-xs text-muted-foreground">Amount paid</dt>
-                  <dd className="font-semibold text-emerald-700">{formatTaka(data.order.amount)}</dd>
+                  <dd className="font-semibold text-brand-700">{formatTaka(data.order.amount)}</dd>
                 </div>
                 <div className="flex justify-between gap-2 sm:block">
                   <dt className="text-xs text-muted-foreground">Payment status</dt>
@@ -156,7 +156,7 @@ export default function PaymentSuccessPage() {
           <div className="text-center">
             <span
               className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${
-                state === "pending" ? "bg-amber-100 text-amber-600" : "bg-red-100 text-red-600"
+                state === "pending" ? "bg-gold-100 text-gold-700" : "bg-red-100 text-red-600"
               }`}
             >
               {state === "pending" ? <Clock className="h-9 w-9" /> : <AlertCircle className="h-9 w-9" />}

@@ -58,7 +58,7 @@ export default function RegisterPage() {
     <div className={`${pageContainerClass} py-14`}>
       <div className={`${cardClass} mx-auto max-w-lg`}>
         <div className="mb-6 text-center">
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
             <UserPlus className="h-5 w-5" />
           </span>
           <h1 className="mt-3 text-2xl font-bold">Create your account</h1>
@@ -89,24 +89,24 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setRole("user")}
-                className={`rounded-xl border p-3 text-left transition ${role === "user" ? "border-emerald-600 bg-emerald-50" : "border-border hover:bg-muted"}`}
+                className={`rounded-xl border p-3 text-left transition ${role === "user" ? "border-brand-600 bg-brand-50" : "border-border hover:bg-muted"}`}
               >
-                <ShoppingBag className="h-5 w-5 text-emerald-600" />
+                <ShoppingBag className="h-5 w-5 text-brand-600" />
                 <p className="mt-1 text-sm font-semibold">Buy</p>
                 <p className="text-xs text-muted-foreground">Create a buyer account</p>
               </button>
               <button
                 type="button"
                 onClick={() => setRole("seller")}
-                className={`rounded-xl border p-3 text-left transition ${role === "seller" ? "border-emerald-600 bg-emerald-50" : "border-border hover:bg-muted"}`}
+                className={`rounded-xl border p-3 text-left transition ${role === "seller" ? "border-brand-600 bg-brand-50" : "border-border hover:bg-muted"}`}
               >
-                <Store className="h-5 w-5 text-emerald-600" />
+                <Store className="h-5 w-5 text-brand-600" />
                 <p className="mt-1 text-sm font-semibold">Sell</p>
                 <p className="text-xs text-muted-foreground">Requires admin approval</p>
               </button>
             </div>
             {role === "seller" && (
-              <p className="mt-2 text-xs text-amber-700">Seller accounts stay pending until an admin approves your seller application.</p>
+              <p className="mt-2 text-xs text-gold-700">Seller accounts stay pending until an admin approves your seller application.</p>
             )}
           </div>
           <button type="submit" disabled={submitting} className={`${primaryButtonClass} w-full`}>
@@ -115,7 +115,7 @@ export default function RegisterPage() {
         </form>
         <p className="mt-5 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-emerald-600 hover:underline">Login</Link>
+          <Link href="/login" className="font-semibold text-brand-600 hover:underline">Login</Link>
         </p>
       </div>
     </div>

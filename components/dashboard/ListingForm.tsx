@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ImagePlus, Loader2, Save, Trash2, X } from "lucide-react";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import { CONDITION_OPTIONS, cardClass, inputClass, labelClass, primaryButtonClass, secondaryButtonClass } from "@/lib/ui";
 import type { Category, Listing } from "@/lib/types";
@@ -149,7 +150,7 @@ export default function ListingForm({ listingId }: { listingId?: string }) {
   return (
     <form onSubmit={onSubmit} className={`${cardClass} max-w-3xl space-y-5`}>
       {editing && (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+        <p className="rounded-lg bg-gold-50 px-3 py-2 text-xs text-gold-800">
           Saving changes resubmits this listing for admin review, so it will be hidden from buyers until approved again.
         </p>
       )}
@@ -178,7 +179,7 @@ export default function ListingForm({ listingId }: { listingId?: string }) {
               <option key={category._id} value={category._id}>{category.name}</option>
             ))}
           </select>
-          {categories.length === 0 && <p className="mt-1 text-xs text-amber-700">No active categories yet. Ask an admin to create one.</p>}
+          {categories.length === 0 && <p className="mt-1 text-xs text-gold-700">No active categories yet. Ask an admin to create one.</p>}
         </div>
       </div>
 
@@ -203,9 +204,8 @@ export default function ListingForm({ listingId }: { listingId?: string }) {
           <div className="mb-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
             {images.map((image, index) => (
               <div key={image} className="group relative aspect-square overflow-hidden rounded-lg border border-border bg-muted">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt={`Product image ${index + 1}`} className="h-full w-full object-cover" />
-                {index === 0 && <span className="absolute left-1 top-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">Cover</span>}
+                <SafeImage src={image} alt={`Product image ${index + 1}`} className="h-full w-full object-cover" />
+                {index === 0 && <span className="absolute left-1 top-1 rounded bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">Cover</span>}
                 <button
                   type="button"
                   aria-label="Remove image"
@@ -230,7 +230,7 @@ export default function ListingForm({ listingId }: { listingId?: string }) {
           </label>
           <span className="text-xs text-muted-foreground">Uploads use ImgBB when configured; image URLs always work.</span>
         </div>
-        {uploadNote && <p className="mt-1 text-xs text-emerald-700">{uploadNote}</p>}
+        {uploadNote && <p className="mt-1 text-xs text-brand-700">{uploadNote}</p>}
         {images.length > 0 && (
           <button type="button" onClick={() => setImages([])} className="mt-2 inline-flex items-center gap-1 text-xs text-red-600 hover:underline">
             <Trash2 className="h-3 w-3" /> Remove all images

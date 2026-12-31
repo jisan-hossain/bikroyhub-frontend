@@ -10,11 +10,11 @@ import {
   MapPin,
   ShieldCheck,
   Star,
-  Store,
   Tag,
   Truck,
 } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
+import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
 import {
   badgeClass,
@@ -49,6 +49,7 @@ export default function ListingDetailPage() {
     if (!id) return;
     let active = true;
     setLoading(true);
+    setActiveImage(0);
     apiFetch<{ listing: Listing }>(`/api/listings/${id}`)
       .then((data) => {
         if (!active) return;
@@ -169,18 +170,18 @@ export default function ListingDetailPage() {
   return (
     <div className={`${pageContainerClass} py-8`}>
       <nav className="mb-4 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-emerald-600">Home</Link> /{" "}
-        <Link href="/listings" className="hover:text-emerald-600">Listings</Link> /{" "}
+        <Link href="/" className="hover:text-brand-600">Home</Link> /{" "}
+        <Link href="/listings" className="hover:text-brand-600">Listings</Link> /{" "}
         {listing.categoryName && (
           <>
-            <Link href={`/listings?categoryId=${listing.categoryId}`} className="hover:text-emerald-600">{listing.categoryName}</Link> /{" "}
+            <Link href={`/listings?categoryId=${listing.categoryId}`} className="hover:text-brand-600">{listing.categoryName}</Link> /{" "}
           </>
         )}
         <span>{listing.title}</span>
       </nav>
 
       {!active && (
-        <div className="mb-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-5 rounded-lg bg-gold-50 px-4 py-3 text-sm text-gold-800">
           This listing is currently <strong>{statusLabel(listing.status)}</strong> and is not available for purchase.
         </div>
       )}
@@ -188,12 +189,11 @@ export default function ListingDetailPage() {
       <div className="grid gap-8 lg:grid-cols-2">
         <div>
           <div className="overflow-hidden rounded-xl border border-border bg-muted">
-            {listing.images?.[activeImage] ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={listing.images[activeImage]} alt={listing.title} className="aspect-square w-full object-cover" />
-            ) : (
-              <div className="flex aspect-square items-center justify-center text-muted-foreground">No image</div>
-            )}
+            <SafeImage
+              src={listing.images?.[activeImage]}
+              alt={listing.title}
+              className="aspect-square w-full object-cover"
+            />
           </div>
           {listing.images?.length > 1 && (
             <div className="mt-3 flex gap-2 overflow-x-auto">
@@ -202,10 +202,9 @@ export default function ListingDetailPage() {
                   key={`${image}-${index}`}
                   type="button"
                   onClick={() => setActiveImage(index)}
-                  className={`h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 ${activeImage === index ? "border-emerald-600" : "border-transparent"}`}
+                  className={`h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 ${activeImage === index ? "border-brand-600" : "border-transparent"}`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={image} alt={`${listing.title} ${index + 1}`} className="h-full w-full object-cover" />
+                  <SafeImage src={image} alt={`${listing.title} ${index + 1}`} className="h-full w-full object-cover" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -214,12 +213,12 @@ export default function ListingDetailPage() {
 
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`${badgeClass} bg-emerald-100 text-emerald-700`}>{statusLabel(listing.condition)}</span>
-            {listing.isFeatured && <span className={`${badgeClass} bg-amber-100 text-amber-800`}>Featured</span>}
+            <span className={`${badgeClass} bg-brand-100 text-brand-700`}>{statusLabel(listing.condition)}</span>
+            {listing.isFeatured && <span className={`${badgeClass} bg-gold-100 text-gold-800`}>Featured</span>}
             <span className="flex items-center gap-1 text-xs text-muted-foreground"><Eye className="h-3.5 w-3.5" /> {listing.views || 0} views</span>
           </div>
           <h1 className="mt-3 text-3xl font-bold tracking-tight">{listing.title}</h1>
-          <p className="mt-3 text-3xl font-extrabold text-emerald-600">{formatTaka(listing.price)}</p>
+          <p className="mt-3 text-3xl font-extrabold text-brand-600">{formatTaka(listing.price)}</p>
 
           <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1"><MapPin className="h-4 w-4" /> {listing.location}</span>
@@ -229,17 +228,17 @@ export default function ListingDetailPage() {
 
           <div className="mt-5 rounded-xl border border-border bg-card p-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                {listing.seller?.profileImage ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={listing.seller.profileImage} alt={listing.seller.name} className="h-11 w-11 rounded-full object-cover" />
-                ) : (
-                  <Store className="h-5 w-5" />
-                )}
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-100">
+                <SafeImage
+                  src={listing.seller?.profileImage}
+                  fallback="/images/avatar-placeholder.svg"
+                  alt={listing.seller?.name || "Seller"}
+                  className="h-11 w-11 rounded-full object-cover"
+                />
               </span>
               <div>
                 <p className="font-semibold">{listing.seller?.businessName || listing.seller?.name || "Seller"}</p>
-                <p className="text-xs text-muted-foreground flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Verified Bechedaw seller</p>
+                <p className="text-xs text-muted-foreground flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-brand-600" /> Verified Bechedaw seller</p>
               </div>
             </div>
           </div>
@@ -280,7 +279,7 @@ export default function ListingDetailPage() {
           </div>
           {!user && !authLoading && active && (
             <p className="mt-2 text-xs text-muted-foreground">
-              <Link href={`/login?next=/listings/${id}`} className="font-semibold text-emerald-600 hover:underline">Login</Link> as a buyer to purchase this item.
+              <Link href={`/login?next=/listings/${id}`} className="font-semibold text-brand-600 hover:underline">Login</Link> as a buyer to purchase this item.
             </p>
           )}
           {user && user.role === "admin" && active && (
@@ -291,9 +290,9 @@ export default function ListingDetailPage() {
           )}
 
           {showCheckout && user && (
-            <form onSubmit={startCheckout} className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/50 p-5">
+            <form onSubmit={startCheckout} className="mt-6 rounded-xl border border-brand-200 bg-brand-50/50 p-5">
               <div className="flex items-center gap-2">
-                <Truck className="h-5 w-5 text-emerald-700" />
+                <Truck className="h-5 w-5 text-brand-700" />
                 <h2 className="font-semibold">Shipping Details</h2>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -343,7 +342,7 @@ export default function ListingDetailPage() {
           <h2 className="text-xl font-bold">Reviews</h2>
           {reviews.length > 0 && (
             <span className="flex items-center gap-1 text-sm text-muted-foreground">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> {averageRating} / 5 ({reviews.length} review{reviews.length > 1 ? "s" : ""})
+              <Star className="h-4 w-4 fill-gold-400 text-gold-400" /> {averageRating} / 5 ({reviews.length} review{reviews.length > 1 ? "s" : ""})
             </span>
           )}
         </div>
@@ -357,7 +356,7 @@ export default function ListingDetailPage() {
                   <p className="text-sm font-semibold">{review.reviewer?.name || "Buyer"}</p>
                   <span className="flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, index) => (
-                      <Star key={index} className={`h-3.5 w-3.5 ${index < review.rating ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30"}`} />
+                      <Star key={index} className={`h-3.5 w-3.5 ${index < review.rating ? "fill-gold-400 text-gold-400" : "text-muted-foreground/30"}`} />
                     ))}
                   </span>
                 </div>

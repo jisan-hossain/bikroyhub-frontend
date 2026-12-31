@@ -84,7 +84,7 @@ export default function DashboardShell({
     return (
       <div className={pageContainerClass}>
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-600 border-t-transparent" />
           <p className="text-sm text-muted-foreground">Loading your dashboard...</p>
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function DashboardShell({
           {rejected ? (
             <ShieldCheck className="mx-auto h-10 w-10 text-red-500" />
           ) : (
-            <ListPlus className="mx-auto h-10 w-10 text-amber-500" />
+            <ListPlus className="mx-auto h-10 w-10 text-gold-700" />
           )}
           <h1 className="mt-4 text-2xl font-bold">
             {rejected ? "Your seller application was rejected" : "Seller account pending approval"}
@@ -170,7 +170,7 @@ export default function DashboardShell({
                     href={item.href}
                     className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
                       isActive(item.href)
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-brand-600 text-white"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     }`}
                   >

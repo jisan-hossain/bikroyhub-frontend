@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bot, RotateCcw, Send, Sparkles, User } from "lucide-react";
+import { Bot, RotateCcw, Send, ShoppingBag, Sparkles, User } from "lucide-react";
 import ListingCard from "@/components/listings/ListingCard";
 import { apiFetch } from "@/lib/api";
 import { inputClass, primaryButtonClass } from "@/lib/ui";
@@ -17,6 +17,9 @@ export interface AssistantFaq {
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  mode?: "marketplace" | "general" | "hybrid";
+  source?: string;
+  generalAdvice?: string;
   listings?: Listing[];
   faqs?: AssistantFaq[];
   notice?: string;
@@ -35,7 +38,9 @@ interface FailedRequest {
 }
 
 interface AssistantResponse {
+  mode?: "marketplace" | "general" | "hybrid";
   reply: string;
+  generalAdvice?: string;
   listings?: Listing[];
   faqs?: AssistantFaq[];
   suggestedCategories?: string[];
@@ -46,15 +51,15 @@ interface AssistantResponse {
 
 const suggestions = [
   "Laptop under 70000 taka",
-  "Study desk for a small room",
-  "Books for programming under 2000",
   "How do refunds work?",
+  "Tips for inspecting a used phone before buying",
+  "Compare SSD vs HDD for a student laptop",
 ];
 
 const greeting: ChatMessage = {
   role: "assistant",
   content:
-    "Hi! I'm Bechedaw Assistant. Tell me what you're looking for, your budget and your location, and I'll search real active listings for you. You can also ask about buying, selling, delivery or refunds.",
+    "Hi! I'm Bechedaw Assistant. Ask me to find real active listings by product, budget or location, get official answers about buying, selling, delivery or refunds, or ask any general tech, comparison or shopping question.",
 };
 
 const STORAGE_KEY = "bechedaw-assistant-history";
@@ -133,13 +138,16 @@ export default function AssistantChat({
         method: "POST",
         body: { message: content, history },
         auth: false,
-        timeout: 35000,
+        timeout: 95000,
       });
       setMessages((current) => [
         ...current,
         {
           role: "assistant",
           content: data.reply || "Here is what I found.",
+          mode: data.mode,
+          source: data.source,
+          generalAdvice: data.generalAdvice || "",
           // Only real listings returned by the backend are ever rendered.
           listings: data.listings || [],
           faqs: data.faqs || [],
@@ -189,8 +197,8 @@ export default function AssistantChat({
       >
         {configured === false && (
           <p className="rounded-lg bg-gold-50 px-3 py-2 text-xs text-gold-800">
-            Gemini AI is not configured on this server, so the assistant is using keyword search over the same real
-            listings.
+            Gemini AI is not configured on this server, so general AI answers are unavailable right now. You can still
+            search real active listings and official FAQ answers.
           </p>
         )}
 
@@ -202,6 +210,15 @@ export default function AssistantChat({
               </span>
             )}
             <div className={`min-w-0 ${compact ? "max-w-[88%]" : "max-w-[85%]"} ${message.role === "user" ? "order-first" : ""}`}>
+              {message.role === "assistant" &&
+                message.source === "gemini" &&
+                message.mode === "general" &&
+                (!message.listings || message.listings.length === 0) &&
+                (!message.faqs || message.faqs.length === 0) && (
+                  <p className="mb-1 inline-flex items-center gap-1 rounded-full border border-gold-200 bg-gold-50 px-2.5 py-0.5 text-[11px] font-semibold text-gold-800">
+                    <Sparkles className="h-3 w-3" /> General AI Answer
+                  </p>
+                )}
               <div
                 className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-6 ${
                   message.role === "user"
@@ -219,6 +236,17 @@ export default function AssistantChat({
                   {message.notice}
                 </p>
               )}
+              {message.generalAdvice && (
+                <div className="mt-2 rounded-xl border border-gold-200 bg-gold-50/70 px-3.5 py-2.5 text-sm">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-gold-800">
+                    <Sparkles className="h-3.5 w-3.5" /> General AI Advice
+                  </p>
+                  <p className="mt-1 whitespace-pre-line leading-6 text-foreground">{message.generalAdvice}</p>
+                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                    General guidance from Gemini — not verified against Bechedaw&apos;s listing database.
+                  </p>
+                </div>
+              )}
               {message.faqs && message.faqs.length > 0 && (
                 <div className="mt-2 space-y-2">
                   {message.faqs.map((faq, faqIndex) => (
@@ -226,7 +254,8 @@ export default function AssistantChat({
                       key={faq.id || faqIndex}
                       className="rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-sm"
                     >
-                      <p className="font-semibold text-brand-900">{faq.question}</p>
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-700">Official FAQ</p>
+                      <p className="mt-0.5 font-semibold text-brand-900">{faq.question}</p>
                       <p className="mt-1 leading-6 text-foreground">{faq.answer}</p>
                     </div>
                   ))}
@@ -238,10 +267,15 @@ export default function AssistantChat({
                 </p>
               )}
               {message.listings && message.listings.length > 0 && (
-                <div className={`mt-3 grid gap-4 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
-                  {message.listings.map((listing) => (
-                    <ListingCard key={listing._id} listing={listing} />
-                  ))}
+                <div className="mt-3">
+                  <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
+                    <ShoppingBag className="h-3 w-3" /> Live from Bechedaw
+                  </p>
+                  <div className={`grid gap-4 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
+                    {message.listings.map((listing) => (
+                      <ListingCard key={listing._id} listing={listing} />
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -256,7 +290,7 @@ export default function AssistantChat({
         {busy && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground" role="status">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
-            Searching active listings...
+            Thinking &amp; checking active listings...
           </div>
         )}
 
@@ -303,7 +337,7 @@ export default function AssistantChat({
           <input
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="e.g. Used bicycle under 15000 in Dhaka"
+            placeholder="Ask about listings, budgets, FAQs, or any general question..."
             maxLength={1000}
             className={`${inputClass} min-w-0 flex-1`}
             aria-label="Message the assistant"
@@ -315,12 +349,13 @@ export default function AssistantChat({
         </form>
         {compact ? (
           <p className="mt-2 text-[11px] text-muted-foreground">
-            Only recommends available active listings. Always check the listing page before paying.
+            Live listing cards come from Bechedaw&apos;s database; general AI tips are labeled separately. Always check
+            the listing page before paying.
           </p>
         ) : (
           <p className="mt-2 text-[11px] text-muted-foreground">
-            The assistant only recommends from available active listings and Bechedaw&apos;s FAQ. Always check the
-            listing page before paying.{" "}
+            Product cards are always real active listings from Bechedaw.com and FAQ cards use official site policy.
+            General AI advice is labeled separately. Always check the listing page before paying.{" "}
             <Link href="/listings" className="font-semibold text-brand-600 hover:underline">
               Browse all listings
             </Link>

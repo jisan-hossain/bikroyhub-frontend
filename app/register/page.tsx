@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ShoppingBag, Store, UserPlus } from "lucide-react";
+import GoogleAuthButton, { getOAuthErrorMessage } from "@/components/auth/GoogleAuthButton";
 import { useAuth } from "@/components/providers/auth-provider";
 import { signUp } from "@/lib/auth-client";
 import { inputClass, labelClass, cardClass, primaryButtonClass, pageContainerClass } from "@/lib/ui";
@@ -18,6 +19,13 @@ export default function RegisterPage() {
   const [role, setRole] = useState<"user" | "seller">("user");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const oauthError = new URLSearchParams(window.location.search).get("error");
+    if (oauthError) {
+      setError(getOAuthErrorMessage(oauthError));
+    }
+  }, []);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -113,6 +121,14 @@ export default function RegisterPage() {
             {submitting ? "Creating account..." : role === "seller" ? "Register as Seller" : "Register as Buyer"}
           </button>
         </form>
+        <GoogleAuthButton
+          label="Sign up with Google"
+          callbackURL="/dashboard"
+          errorCallbackURL="/register"
+          onError={setError}
+          disabled={submitting}
+          note="Google sign-up creates a buyer account. You can apply to become a seller afterwards."
+        />
         <p className="mt-5 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link href="/login" className="font-semibold text-brand-600 hover:underline">Login</Link>

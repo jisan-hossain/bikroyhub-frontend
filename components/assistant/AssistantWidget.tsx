@@ -39,7 +39,7 @@ export default function AssistantWidget() {
               </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold">Bechedaw Assistant</p>
-                <p className="truncate text-[11px] text-brand-100">Real listings • FAQ help</p>
+                <p className="truncate text-[11px] text-brand-100">Live listings • FAQ • AI helper</p>
               </div>
             </div>
             <button

@@ -53,7 +53,17 @@ export default function ListingsPage() {
     });
     setReady(true);
     apiFetch<{ categories: Category[] }>("/api/categories", { auth: false })
-      .then((data) => setCategories(data.categories || []))
+      .then((data) => {
+        const loaded = data.categories || [];
+        setCategories(loaded);
+        // Normalize slug URLs (e.g. ?category=electronics) to _id so the select dropdown stays synced.
+        setFilters((current) => {
+          if (!current.categoryId) return current;
+          const bySlug = loaded.find((cat) => cat.slug === current.categoryId);
+          if (!bySlug || bySlug._id === current.categoryId) return current;
+          return { ...current, categoryId: bySlug._id };
+        });
+      })
       .catch(() => {});
   }, []);
 

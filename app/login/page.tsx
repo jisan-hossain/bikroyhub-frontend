@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogIn } from "lucide-react";
+import GoogleAuthButton, { getOAuthErrorMessage } from "@/components/auth/GoogleAuthButton";
 import { useAuth } from "@/components/providers/auth-provider";
 import { signIn } from "@/lib/auth-client";
 import { inputClass, labelClass, cardClass, primaryButtonClass, pageContainerClass } from "@/lib/ui";
@@ -20,7 +21,12 @@ export default function LoginPage() {
   const [next, setNext] = useState("");
 
   useEffect(() => {
-    setNext(new URLSearchParams(window.location.search).get("next") || "");
+    const params = new URLSearchParams(window.location.search);
+    setNext(params.get("next") || "");
+    const oauthError = params.get("error");
+    if (oauthError) {
+      setError(getOAuthErrorMessage(oauthError));
+    }
   }, []);
 
   useEffect(() => {
@@ -51,6 +57,12 @@ export default function LoginPage() {
     }
   }
 
+  const safeNext = safeNextPath(next);
+  const googleCallbackURL = safeNext || "/dashboard";
+  const googleErrorCallbackURL = safeNext
+    ? `/login?next=${encodeURIComponent(safeNext)}`
+    : "/login";
+
   return (
     <div className={`${pageContainerClass} py-14`}>
       <div className={`${cardClass} mx-auto max-w-md`}>
@@ -75,6 +87,13 @@ export default function LoginPage() {
             {submitting ? "Logging in..." : "Login"}
           </button>
         </form>
+        <GoogleAuthButton
+          label="Continue with Google"
+          callbackURL={googleCallbackURL}
+          errorCallbackURL={googleErrorCallbackURL}
+          onError={setError}
+          disabled={submitting}
+        />
         <p className="mt-5 text-center text-sm text-muted-foreground">
           New to Bechedaw?{" "}
           <Link href="/register" className="font-semibold text-brand-600 hover:underline">Create an account</Link>

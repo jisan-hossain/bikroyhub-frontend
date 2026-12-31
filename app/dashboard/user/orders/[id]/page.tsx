@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, CheckCircle2, RefreshCw, Star, Truck, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, RefreshCw, Star, Truck, XCircle } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
 import SafeImage from "@/components/ui/SafeImage";
 import { apiFetch } from "@/lib/api";
@@ -62,6 +62,58 @@ export default function OrderDetailPage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function checkPaymentStatus() {
+    setBusy(true);
+    setActionError("");
+    setMessage("");
+    try {
+      const result = await apiFetch<{ warning?: string; payment?: Payment | null }>(`/api/payments/status/${id}`);
+      if (result.payment?.status === "paid") {
+        setMessage("Payment verified and order confirmed!");
+      } else if (result.payment?.status === "failed") {
+        setMessage("Checkout session expired or was cancelled.");
+      } else {
+        setMessage(result.warning || "Payment is still pending verification.");
+      }
+      await load();
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Could not check payment status");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function downloadReceipt() {
+    if (!data) return;
+    const { order: currentOrder, payment: currentPayment } = data;
+    const safe = (value: unknown) =>
+      String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${safe(currentOrder._id)}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:24px;color:#111;border:1px solid #e5e7eb;border-radius:12px}h1{margin:0 0 4px;color:#2549d8}table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:8px 0;border-bottom:1px solid #f1f5f9}.label{color:#64748b}.total{font-weight:700;font-size:18px}</style></head>
+<body><h1>Bechedaw.com</h1><p style="color:#64748b;margin-top:0">Payment Receipt</p>
+<table>
+<tr><td class="label">Order ID</td><td style="text-align:right">${safe(currentOrder._id)}</td></tr>
+<tr><td class="label">Item</td><td style="text-align:right">${safe(currentOrder.listing?.title || "Listing")}</td></tr>
+<tr><td class="label">Seller</td><td style="text-align:right">${safe(currentOrder.seller?.businessName || currentOrder.seller?.name || "Seller")}</td></tr>
+<tr><td class="label">Order Status</td><td style="text-align:right">${safe(statusLabel(currentOrder.status))}</td></tr>
+<tr><td class="label">Payment Status</td><td style="text-align:right">${safe(statusLabel(currentOrder.paymentStatus))}</td></tr>
+<tr><td class="label">Transaction Ref</td><td style="text-align:right">${safe(currentPayment?.transactionId || "—")}</td></tr>
+<tr><td class="label">Paid At</td><td style="text-align:right">${safe(formatDateTime(currentPayment?.paymentDate || currentOrder.createdAt))}</td></tr>
+<tr><td class="total">Total Paid</td><td class="total" style="text-align:right">${safe(formatTaka(currentOrder.amount))} (${safe((currentOrder.currency || "bdt").toUpperCase())})</td></tr>
+</table></body></html>`;
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `bechedaw-receipt-${currentOrder._id.slice(-8)}.html`;
+    link.click();
+    URL.revokeObjectURL(url);
   }
 
   async function submitReview(event: React.FormEvent) {
@@ -268,14 +320,24 @@ export default function OrderDetailPage() {
                 </button>
               )}
               {order.status === "pending" && order.paymentStatus === "unpaid" && (
+                <button type="button" disabled={busy} onClick={checkPaymentStatus} className={`${primaryButtonClass} w-full`}>
+                  <RefreshCw className="h-4 w-4" /> Check Payment Status
+                </button>
+              )}
+              {order.status === "pending" && order.paymentStatus === "unpaid" && (
                 <button type="button" disabled={busy} onClick={() => updateStatus("cancelled")} className={`${secondaryButtonClass} w-full text-red-600`}>
                   <XCircle className="h-4 w-4" /> Cancel Order
                 </button>
               )}
               {order.status === "pending" && order.paymentStatus === "unpaid" && (
                 <p className="text-xs text-muted-foreground">
-                  If you completed payment, open the payment success link or wait a moment and refresh this page.
+                  If you completed payment, click Check Payment Status or open the payment success link to verify with Stripe.
                 </p>
+              )}
+              {(order.paymentStatus === "paid" || order.paymentStatus === "refunded") && (
+                <button type="button" onClick={downloadReceipt} className={`${secondaryButtonClass} w-full`}>
+                  <Download className="h-4 w-4" /> Download Receipt
+                </button>
               )}
               <button type="button" onClick={load} disabled={loading} className={`${secondaryButtonClass} w-full`}>
                 <RefreshCw className="h-4 w-4" /> Refresh Order

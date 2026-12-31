@@ -14,7 +14,8 @@ export default function AssistantPage() {
             <Bot className="h-7 w-7 text-brand-600" /> Bechedaw Assistant
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Describe the product you need and get real, active listings from Bechedaw.com. No made-up products or prices.
+            Find real active listings on Bechedaw.com, get official FAQ answers, or ask general shopping, comparison,
+            and tech questions.
           </p>
         </div>
 

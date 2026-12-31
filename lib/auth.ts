@@ -10,8 +10,10 @@ const client = new MongoClient(mongoUri);
 const db = client.db("bikroyhub");
 
 // Google login is optional: it is only enabled when both credentials are set.
-const googleClientId = process.env.GOOGLE_CLIENT_ID;
-const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+// Server-side only: never expose these via NEXT_PUBLIC_* variables.
+const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim() || "";
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || "";
+export const isGoogleAuthConfigured = Boolean(googleClientId && googleClientSecret);
 
 const PRIVILEGED_USER_FIELDS = ["role", "sellerStatus", "isBanned"];
 
@@ -24,6 +26,18 @@ function hasPrivilegedField(input: unknown) {
 export const auth = betterAuth({
   baseURL,
   trustedOrigins: [baseURL],
+  account: {
+    accountLinking: {
+      // Allow safe implicit linking only when both Google and the existing local
+      // account have verified the exact same email address. Leaving "google" out
+      // of trustedProviders keeps Better Auth checking Google's email_verified claim,
+      // and requireLocalEmailVerified prevents pre-registration account takeover.
+      enabled: true,
+      disableImplicitLinking: false,
+      allowDifferentEmails: false,
+      requireLocalEmailVerified: true,
+    },
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
@@ -62,14 +76,15 @@ export const auth = betterAuth({
         // Never allow a user to self-register as admin. "Sell" registration
         // creates a pending seller; all other sign-ups start as buyers.
         before: async (user) => {
-          const requestedRole = (user as Record<string, unknown>).role === "seller" ? "seller" : "user";
+          const record = user as Record<string, unknown>;
+          const requestedRole = record.role === "seller" ? "seller" : "user";
           return {
             data: {
               ...user,
               role: requestedRole,
               sellerStatus: requestedRole === "seller" ? "pending" : "none",
               isBanned: false,
-              profileImage: String((user as Record<string, unknown>).profileImage || ""),
+              profileImage: String(record.profileImage || record.image || ""),
             },
           };
         },
@@ -104,12 +119,14 @@ export const auth = betterAuth({
       }
     }),
   },
-  ...(googleClientId && googleClientSecret
+  ...(isGoogleAuthConfigured
     ? {
         socialProviders: {
           google: {
             clientId: googleClientId,
             clientSecret: googleClientSecret,
+            prompt: "select_account",
+            requireEmailVerification: true,
           },
         },
       }
